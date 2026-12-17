@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><!-- 本番公開までは検索エンジンに載せない -->
-<title>野球IQ診断（開発版）</title>
+<title>野球IQ診断</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,7 +161,7 @@ details .body .ans{background:var(--soft);border-radius:8px;padding:6px 8px}
 <body>
 <div class="scene" id="scene" aria-hidden="true"></div>
 <main class="phone" id="app"><div class="loading">問題データを読み込み中…</div></main>
-<div class="demo">
+<div class="demo" id="demo" hidden>
   <div id="devinfo">開発版。絵柄・球場のイラストはこのアプリ用のオリジナルです。</div>
   <label><input type="checkbox" id="nolimit"> テスト中：1日1回の制限を外す（この受験は「テスト受験」として扱う）</label>
 </div>
@@ -278,7 +278,9 @@ const nowStr=()=>{const d=new Date();return `${today()} ${pad(d.getHours())}:${p
 function rid(n){const a=new Uint8Array(n);(window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*256|0)}).getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,"0")).join("")}
 let memDevice=null;
 function deviceId(){let id=store.get("deviceId");if(!id){id=memDevice||rid(8);store.set("deviceId",id);memDevice=id}return id}
-const noLimit=()=>store.get("noLimit")==="1";
+/* 開発用の表示（1日1回の制限を外すチェックなど）は、URLの末尾に ?dev を付けたときだけ出す */
+const DEV=new URLSearchParams(location.search).has("dev");
+const noLimit=()=>DEV&&store.get("noLimit")==="1";
 /* 前に出た問題のID（新しい順に200件まで） */
 function loadSeen(key){try{return JSON.parse(store.get(key)||"[]")}catch(e){return[]}}
 function addSeen(key,id){const a=loadSeen(key).filter(x=>x!==id);a.unshift(id);store.set(key,JSON.stringify(a.slice(0,200)))}
@@ -697,7 +699,7 @@ function resultScreen(r,fresh){
    <p class="tiny" id="msg" aria-live="polite"></p>
    <p class="tiny" id="sendst" aria-live="polite"></p>
    <p class="tiny" style="text-align:center"><a href="privacy.html">プライバシーポリシー</a></p>
-   <details class="dev"><summary>開発用：記録されるデータ（段階2でスプレッドシートに送る中身）</summary><pre>${esc(JSON.stringify(rec,null,1))}</pre></details>
+   ${DEV?`<details class="dev"><summary>開発用：記録されるデータ（段階2でスプレッドシートに送る中身）</summary><pre>${esc(JSON.stringify(rec,null,1))}</pre></details>`:""}
   </div>`;
   document.getElementById("back").onclick=startScreen;
   const msg=document.getElementById("msg");
@@ -876,6 +878,7 @@ function practiceResult(){
 
 /* ---------- 起動 ---------- */
 window.addEventListener("scroll",()=>{const qh=document.getElementById("qh");if(qh)qh.classList.toggle("stuck",qh.getBoundingClientRect().top<=1&&window.scrollY>4)},{passive:true});
+if(DEV)document.getElementById("demo").hidden=false;
 const nl=document.getElementById("nolimit");
 nl.checked=noLimit();
 nl.onchange=()=>{store.set("noLimit",nl.checked?"1":"0");if(app.dataset.view==="start")startScreen()};
