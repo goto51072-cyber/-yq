@@ -452,9 +452,9 @@ function startScreen(){
    <div class="hero">${heroSVG()}${chara("kozo_batting","kozo")}<div class="ttl"><h1><small>HIGH SCHOOL BASEBALL</small><br>野球<span class="hy">IQ</span>診断</h1><p>あなたの「野球の頭」を数値で測ります</p></div></div>
    <div class="rules">${CFG.order.map(c=>`<div><b>${CFG.seconds[c]}秒</b>${c}</div>`).join("")}</div>
    ${resume?`<p class="notice">途中の診断があります${done?`（${done}問まで解答済み）`:""}。続きから再開できます。表示中だった問題は、閉じていた時間も制限時間に数えます。</p>`:`
-   <div><label class="lbl" for="nick">ニックネーム（任意・結果画面にだけ表示）</label><input id="nick" maxlength="12" placeholder="例：ショートの鬼" value="${esc(prevNick)}" autocomplete="off"></div>
+   <div><label class="lbl" for="nick">ニックネーム（任意・結果画面にだけ表示）</label><input id="nick" maxlength="12" placeholder="例：ショートの鬼" value="${esc(prevNick)}" autocomplete="off"><p class="tiny">本名・学校名・チーム名など、だれか分かることは入れないでください。</p></div>
    <div><label class="lbl" for="pref">都道府県（任意・県対抗ランキング用）</label><select id="pref"><option value="">選ばない</option>${PREFS.map(p=>`<option${p===prevPref?" selected":""}>${p}</option>`).join("")}</select></div>
-   <p class="tiny">全30問（3分野×10問）。本名や学校名は入れないでください。正解と解説は、最後にまとめて表示されます。診断は1日1回で、途中で閉じても同じ日なら続きから再開できます。</p>`}
+   <p class="tiny">全30問（3分野×10問）。正解と解説は、最後にまとめて表示されます。診断は1日1回で、途中で閉じても同じ日なら続きから再開できます。</p>`}
    ${locked?`<p class="notice withpic">${chara("kozo_sleep")}<span>今日の診断は受験済みです。また明日どうぞ。</span></p>`:""}
    <div style="display:grid;gap:10px;margin-top:auto">
      ${resume?`<button class="btn" id="resume">続きから（${Math.min(done+1,30)}問目から）</button>
@@ -462,7 +462,8 @@ function startScreen(){
       :`<button class="btn" id="go"${locked?" disabled":""}>プレイボール！</button>`}
      ${!resume&&last&&last.date===today()?`<button class="btn sub" id="see">今日の結果を見る</button>`:""}
      <button class="btn sub" id="prac">練習モード（何回でも・1問ごとに解説）</button>
-   </div></div>`;
+   </div>
+   <p class="tiny" style="text-align:center"><a href="privacy.html">プライバシーポリシー</a></p></div>`;
   const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
   on("go",deal);
   on("prac",practiceSetup);
@@ -688,12 +689,14 @@ function resultScreen(r,fresh){
    ${r.test||!r.first?`<p class="tiny">${r.test?"テスト受験":"2回目以降の受験"}は、順位の人数には数えません。</p>`:""}
    <div class="bars">${CFG.order.map(c=>{const v=sc.rate[c];return `<div class="bar"><span>${c}</span><div class="track"><div class="fill" style="width:${v*100}%;background:${CATS[c].color}"></div></div><span class="num">${Math.round(v*100)}%</span><span class="yqn">IQ ${toYQ(v,convOf(c))}</span></div>`}).join("")}</div>
    <p class="tiny">得点率は難易度の重み（易1・中1.5・難2）をかけたもの。合計時間 ${Math.floor(total/60)}分${total%60}秒${r.test?"・テスト受験":""}</p>
+   <p class="tiny">受験ID：${esc(r.id)}（自分の記録を消してほしいときに使います）</p>
    <h2 class="sec" style="font-size:17px">解説</h2>
    ${review}
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
      <button class="btn sub" id="back">スタートに戻る</button><button class="btn sub" id="share">結果を画像で共有</button></div>
    <p class="tiny" id="msg" aria-live="polite"></p>
    <p class="tiny" id="sendst" aria-live="polite"></p>
+   <p class="tiny" style="text-align:center"><a href="privacy.html">プライバシーポリシー</a></p>
    <details class="dev"><summary>開発用：記録されるデータ（段階2でスプレッドシートに送る中身）</summary><pre>${esc(JSON.stringify(rec,null,1))}</pre></details>
   </div>`;
   document.getElementById("back").onclick=startScreen;
@@ -734,6 +737,7 @@ function objFormHTML(i){
      <select id="or${i}">${OBJ_REASONS.map(x=>`<option>${x}</option>`).join("")}</select>
      <label class="lbl" for="oc${i}">くわしく（任意・300字まで）</label>
      <textarea id="oc${i}" rows="3" maxlength="300" placeholder="例：2026年の規則改正で答えが変わったはず"></textarea>
+     <p class="tiny">本名・学校名など、だれか分かることは書かないでください。</p>
      <button class="btn sub" type="submit">送る</button><p class="tiny st" aria-live="polite"></p>
     </form>`;
 }
