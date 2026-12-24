@@ -261,11 +261,14 @@ let FAM=true; // 開いたあと、GASの返事で家族用か先生用かが決
 const API=window.OTO_API||`https://script.google.com/macros/s/${BOOT.gas}/exec`;
 const rpc=async(fn,...a)=>{
   if(!BOOT.key)throw Error('リンクがありません');
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);
-  try{
-    const r=await fetch(API,{method:'POST',body:JSON.stringify({fn,a:[BOOT.key,...a]}),credentials:'omit',redirect:'follow',signal:c.signal}); // text/plain で送ると、事前確認なしで届く
-    const j=JSON.parse(await r.text());if(j.e)throw Error(j.e);return j.v;
-  }finally{clearTimeout(t)}
+  for(let n=0;;n++){ // Google側がたまに返事をしそこなうので、2回まで送り直す（同じ記録が二重に入ることはない）
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);let j;
+    try{
+      const r=await fetch(API,{method:'POST',body:JSON.stringify({fn,a:[BOOT.key,...a]}),credentials:'omit',redirect:'follow',signal:c.signal}); // text/plain で送ると、事前確認なしで届く
+      j=JSON.parse(await r.text());
+    }catch(e){if(n>1||e.name==='AbortError')throw e;await new Promise(r=>setTimeout(r,700*(n+1)));continue}finally{clearTimeout(t)}
+    if(j.e)throw Error(j.e);return j.v;
+  }
 };
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 const HZ=24000,STAMPS=['\u{1F682}','\u{1F680}','\u{1F996}','\u{1F981}','\u{1F42C}','\u{1F418}','\u{1F988}','\u{1F422}','\u{1F692}','\u{1F681}','⚽','⚾','\u{1F308}','\u{1F369}','\u{1F427}','\u{1F419}','\u{1F98B}','\u{1F451}','\u{1F69C}','\u{1F433}','\u{1F995}','\u{1F95A}','\u{1F684}','\u{1F683}','\u{1F3C6}','\u{1F9E2}','\u{1F950}','\u{1F35E}'];
