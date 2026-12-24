@@ -58,6 +58,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 fieldset{border:0;padding:8px 0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}legend{font-weight:900;padding:0}
 label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;height:22px;accent-color:var(--red)}
 .panel small{font-size:15px;display:block}
+#tn1{background:#fff3c4;color:#5a3b00}#tn1 .big{width:100%;margin-top:10px;font-size:22px}
 </style>
 <main id="home" class="scr">
 <h1>おとの でんしゃ</h1>
@@ -99,7 +100,7 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 <button id="gr">おうちの人の声を録音する</button>
 <details class="panel" open><summary>練習の記録</summary><div id="log"></div></details>
 <details class="panel" open><summary>ブロックタイム</summary>
-<small>シール5枚で3分あそべます。遊べるのは1日1回まで。シールがもらえるのは1日10枚まで（練習は何回でもでき、記録も残ります）。使ってもシール帳の絵は消えません。</small>
+<small>シール5枚で3分あそべます。遊べるのは1日2回まで。シールがもらえるのは1日10枚まで（練習は何回でもでき、記録も残ります）。使ってもシール帳の絵は消えません。</small>
 <p id="bz"></p><div id="bh"></div>
 <fieldset><legend>むずかしさ</legend><label><input type="radio" name="blv" id="be" value="e">やさしい（ヒントつき）</label><label><input type="radio" name="blv" id="bnn" value="n">ふつう</label></fieldset>
 <label>ゲームの名前<input id="bnm" maxlength="8" autocomplete="off"></label><small>本名ではなくニックネームで。8文字まで。</small></details>
@@ -253,7 +254,9 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 /* ===== GAS版のつなぎ =====
    画面の本体は Claude版と同じ。保存と読みこみだけ、ここでスプレッドシート（Code.gs）につなぎかえる */
 // リンクの # のうしろに「GASのID.合言葉」が入っている。# のうしろはサーバーに送られない。一度開けば、この端末が覚える
-const LINK=(()=>{const h=location.hash.slice(1),ok=/^[\w-]{20,}\.[\w-]{16,}$/;try{if(ok.test(h)){localStorage.setItem('oto-link',h);return h}const o=localStorage.getItem('oto-link')||'';return ok.test(o)?o:''}catch(e){return ok.test(h)?h:''}})();
+// 家族用で開いたことのある端末は、あとで先生用を開いても、次にリンクなしで開くと家族用にもどる
+const LOK=/^[\w-]{20,}\.[\w-]{16,}$/,mem=k=>{try{const o=localStorage.getItem(k)||'';return LOK.test(o)?o:''}catch(e){return''}},keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const LINK=(()=>{const h=location.hash.slice(1);if(LOK.test(h)){keep('oto-link',h);return h}return mem('oto-fam')||mem('oto-link')})();
 const BOOT={gas:LINK.split('.')[0],key:LINK.split('.')[1]||'',role:'',links:null};
 addEventListener('hashchange',()=>location.reload());
 let FAM=true; // 開いたあと、GASの返事で家族用か先生用かが決まる
@@ -296,7 +299,7 @@ const snap=p=>{
 };
 const tell=p=>{for(const s of subs)if(!p||s.p===p)s.f(snap(s.p))};
 const pull=async()=>{
-  const w=wrote;last=Date.now();const n=await rpc('boot');if(n.role){FAM=n.role==='family';BOOT.role=n.role;BOOT.links=FAM&&n.keys?Object.fromEntries(Object.entries(n.keys).map(([k,v])=>[k,location.href.split('#')[0]+'#'+BOOT.gas+'.'+v])):null;window.otoRole&&window.otoRole()}if(w!==wrote)return; // 読んでいる間に書いたら、古いので使わない
+  const w=wrote;last=Date.now();const n=await rpc('boot');if(n.role){FAM=n.role==='family';BOOT.role=n.role;if(FAM)keep('oto-fam',LINK);BOOT.links=FAM&&n.keys?Object.fromEntries(Object.entries(n.keys).map(([k,v])=>[k,location.href.split('#')[0]+'#'+BOOT.gas+'.'+v])):null;window.otoRole&&window.otoRole()}if(w!==wrote)return; // 読んでいる間に書いたら、古いので使わない
   for(const k in B.voices)if(!(k in n.voices))n.voices[k]=0;
   if(n.settings.moves)n.settings.acam=!n.settings.moves.includes('カメラなし');
   B=n;tell();warm();
@@ -444,7 +447,7 @@ const SET=['lv','hold','rep','moves','hard','acam','blv','bn'];
 const saveSet=()=>{save();if(db)wq=wq.catch(()=>{}).then(()=>merge('family/settings',Object.fromEntries(SET.map(k=>[k,S[k]])))).catch(()=>{})};
 // まだ共有に送れていないシール（S.st）を送る。送れたら手元の控えから外す
 let plays=[],psend=false,pready=false; // シールを使った記録：plays/<id> = {t:いつ, n:何枚}。まだ送れていない分は S.pl
-const PRICE=5,DAYMAX=5,EARN=10; // 1回に使う枚数／1日に使える枚数／1日にもらえる枚数
+const PRICE=5,DAYMAX=10,EARN=10; // 1回に使う枚数／1日に使える枚数／1日にもらえる枚数
 // i が 0 以上＝シールをもらった練習、-1＝もらい終わったあとの練習（記録だけ）
 const got=()=>{const h=new Set(shared.map(x=>x.id));return [...shared,...S.st.filter(x=>!h.has(x.id))].filter(x=>!(x.i<0)).sort((a,b)=>a.t-b.t)};
 const gotToday=()=>got().filter(x=>isToday(x.t));
@@ -650,7 +653,7 @@ $('g2').onclick=()=>{T=M.filter(m=>S.moves.includes(m[0]));ti=0;G={g:'b'};show('
 const prize=()=>{
   show('prize');const first=say('がんばった','よく がんばったね！');
   const n=gotToday().length>=EARN;$('pg').hidden=!n;$('three').className=n?'done':'';
-  $('pt').innerHTML=n?'きょうの シールは<br>ぜんぶ もらったよ。また あした！':'すきな シールを ひとつ えらんでね';
+  $('pt').innerHTML=n?'きょうの シールは<br>ぜんぶ もらったよ。また あした！':FAM?'すきな シールを ひとつ えらんでね':'すきな シールを えらんでね<br><small>先生用なので シールちょうには ふえません</small>';
   if(n){ // 今日の分はもらい終わり。練習の記録だけ残す
     const t=Date.now(),me=run;if(FAM){S.st.push({id:`${S.dev}-${t}`,i:-1,t,...G});save();flush()}
     $('three').innerHTML=gotToday().slice(0,EARN).map(x=>`<span class="emo">${ST[x.i]||''}</span>`).join('');
@@ -829,7 +832,7 @@ $('bs').onclick=async()=>{
 $('gr').onclick=()=>{show('rec');RL=list();const n=RL.findIndex(w=>!live(key(w.k)));go(n<0?0:n);if(!bp.length)batch()};
 // 先生用と共有リンク（GASの返事が来てから切りかえる）
 window.otoRole=()=>{
-if(!FAM){$('tn1').hidden=false;$('gr').hidden=true;$('blk').hidden=true;$('be').closest('details').hidden=true;$('snd').closest('details').hidden=true}
+if(!FAM){const b=$('tn1'),o=mem('oto-fam');b.hidden=false;b.innerHTML='<b>先生用（おためし）の画面です</b><br>自由に遊べますが、シールや記録は ふえません。'+(o&&o!==LINK?'<button class="big go1" id="tf">家族用の画面にする</button>':'');if($('tf'))$('tf').onclick=()=>{location.hash=o};$('gr').hidden=true;$('blk').hidden=true;$('be').closest('details').hidden=true;$('snd').closest('details').hidden=true}
 if(BOOT.links){$('lk').hidden=false;
   for(const [b,k,n] of [['lf','family','家族用'],['ls','sensei','先生用']])$(b).onclick=async()=>{const x=$('lx');x.hidden=false;x.value=BOOT.links[k];const ok=await copy(x.value,x);$('lm').textContent=ok?n+'のリンクをコピーしました。':'コピーできませんでした。上のリンクを長押ししてコピーしてください。'}}
 };
