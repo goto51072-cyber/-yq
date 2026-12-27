@@ -74,7 +74,7 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 <div class="games"><button class="big" id="g1"><span id="gi"></span>どこかな？</button><button class="big" id="g2"><span><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 24Q40 12 72 24Q70 58 40 58T8 24Z" fill="#6b1420" stroke="#e8877c" stroke-width="5" stroke-linejoin="round"/><path d="M26 36Q26 28 40 28T54 36V60Q54 76 40 76T26 60Z" fill="#ff6f86"/><path d="M40 36V60" stroke="#d94863" stroke-width="4" stroke-linecap="round"/></svg></span>べろ たいそう</button></div>
 <div class="pick" id="opt"><button id="ps" data-s="す">す</button><button id="pk" data-s="き">き</button><i></i><span id="skins"></span></div>
 <button id="blk"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="2.500"><rect x="4" y="34" width="26" height="26" rx="6" fill="#2f7fd6"/><rect x="32" y="34" width="26" height="26" rx="6" fill="#3aa655"/><rect x="4" y="6" width="26" height="26" rx="6" fill="#e0463f"/></g><path d="M46 5l4 8.500 9 1-6.500 6.500 1.500 9-8-4.500-8 4.500 1.500-9L33 14.500l9-1Z" fill="#ffd23e" stroke="#e0a400" stroke-width="2"/></svg><span><b>ブロックタイム</b><span id="bg"></span></span><em id="bt2"></em></button>
-<section class="panel"><h2>シールちょう<span id="td5"></span></h2><div id="album"></div><p id="sh" hidden></p></section>
+<section class="panel"><h2>シールちょう<span id="td5"></span></h2><p id="bksum"></p><div id="album"></div><p id="sh" hidden></p></section>
 <button id="gate"><span>おうちの人は ながおし</span></button>
 </main>
 
@@ -83,6 +83,26 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 #gate::before{content:"";position:absolute;inset:0;background:var(--sun);transform:scaleX(0);transform-origin:0 0}#gate.on::before{transform:scaleX(1);transition:transform 1.2s linear}
 #parent{background:#dff4fd}#parent h2{font-size:26px;font-weight:900}#gr{background:var(--red);color:#fff;font-size:19px;min-height:56px}
 </style>
+<style>
+#album.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:16px;margin-top:6px}
+#album.cats button{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:2px 6px;min-height:66px;padding:6px 4px 6px 7px;border-radius:16px;background:#eef2f7;text-align:left;line-height:1.2;font-size:15px;font-weight:900;word-break:keep-all}
+#album.cats span{font-size:34px;line-height:1.15;grid-row:span 2;text-align:center}#album.cats .non{filter:brightness(0);opacity:.18}
+#album.cats i{font-style:normal;font-size:14px;align-self:start}#album.cats .full{background:var(--sun)}#album.cats b{font-weight:900;align-self:end}
+#bksum{font-size:15px}
+#book{position:fixed;inset:0;z-index:15;background:#14284bd9;overflow-y:auto;display:grid;place-items:center;padding:12px}
+#book>div{width:100%;max-width:480px;background:#fff;border-radius:28px;padding:14px 14px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#bkh{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:6px;text-align:center}#bkh h2{font-size:clamp(20px,5.8vw,27px);font-weight:900;line-height:1.2;word-break:keep-all}#bkh p{font-size:16px}
+#bkh button{width:56px;height:56px;padding:0;border-radius:50%;background:#e6ebf3;font-size:22px;line-height:1}
+#bkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#bkg div{position:relative;aspect-ratio:1;border-radius:16px;background:#fff3c4;display:grid;place-items:center;font-size:clamp(34px,12vw,58px);line-height:1}#bkg .non{background:#eef2f7}#bkg .non span{filter:brightness(0);opacity:.13}
+#bkg i{position:absolute;right:2px;bottom:2px;font:900 14px/1 sans-serif;font-style:normal;background:var(--ink);color:#fff;border-radius:10px;padding:4px 6px}
+#bkg .pon{box-shadow:0 0 0 5px var(--red)}#bkg .pon span{animation:pon .7s ease-out}@keyframes pon{0%{transform:scale(2.6) rotate(-14deg);opacity:0}60%{transform:scale(.88)}100%{transform:none}}
+#bkg.full div{background:var(--sun)}
+#three:not(.done){margin-top:18px}#three button{position:relative}#three button small{position:absolute;left:50%;top:-20px;transform:translateX(-50%);white-space:nowrap;font:900 14px/1 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;background:var(--red);color:#fff;border-radius:12px;padding:6px 9px}
+</style>
+<div id="book" role="dialog" aria-modal="true" aria-labelledby="bkt" hidden><div>
+<div id="bkh"><button id="bkp" aria-label="まえの ページ">◀</button><div><h2 id="bkt"></h2><p id="bkn"></p></div><button id="bkx" aria-label="つぎの ページ">▶</button></div>
+<div id="bkg"></div><button class="big go1" id="bkc">とじる</button></div></div>
 <div id="bask" role="dialog" aria-modal="true" aria-labelledby="bq1" hidden><div>
 <p id="bq1">シールを <b>5まい</b> つかって<br>ブロックを <b>3ぷん</b> あそぶ？</p><div id="bq2" class="emo" aria-hidden="true"></div>
 <button class="big go1" id="by">あそぶ</button><button id="bno">やめる</button></div></div>
@@ -274,7 +294,7 @@ const rpc=async(fn,...a)=>{
   }
 };
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
-const HZ=24000,STAMPS=['\u{1F682}','\u{1F680}','\u{1F996}','\u{1F981}','\u{1F42C}','\u{1F418}','\u{1F988}','\u{1F422}','\u{1F692}','\u{1F681}','⚽','⚾','\u{1F308}','\u{1F369}','\u{1F427}','\u{1F419}','\u{1F98B}','\u{1F451}','\u{1F69C}','\u{1F433}','\u{1F995}','\u{1F95A}','\u{1F684}','\u{1F683}','\u{1F3C6}','\u{1F9E2}','\u{1F950}','\u{1F35E}'];
+const HZ=24000,STAMPS='🚂 🚀 🦖 🦁 🐬 🐘 🦈 🐢 🚒 🚁 ⚽ ⚾ 🌈 🍩 🐧 🐙 🦋 👑 🚜 🐳 🦕 🥚 🚄 🚃 🏆 🧢 🥐 🍞 🚓 🚑 🚌 ✈️ 🚢 🐶 🐱 🐰 🐼 🐻 🐵 🦒 🦓 🐨 🐠 🐡 🦀 🦑 🦐 🐚 🦞 🐊 🦎 🐞 🐝 🐛 🐜 🦗 🐌 🏀 🏐 🎾 🏉 🏓 🏸 ⛳ 🥇 🍎 🍓 🍉 🍙 🍣 🍕 🍔 🍦 🍰 ☀️ 🌙 ⭐ ⛄ ⚡ ☁️ 🌻 🌸 🍁 🌊 🌋 💎 🎁 🎈 🎸 🥁 🎺 🤖 🧸 🪀 🎨 🔔'.split(' ');
 // 画面側の名前（n＋文字コード）→ 声の名前（すいか、かず1 など）
 const nameOf=k=>{let s='';for(let i=1;i<k.length;){const n=/^30[4-9a-f][0-9a-f]/.test(k.slice(i,i+4))?4:2;s+=String.fromCharCode(parseInt(k.slice(i,i+n),16));i+=n}return s};
 const keyOf=w=>'n'+[...w].map(c=>c.charCodeAt(0).toString(16)).join('');
@@ -371,7 +391,7 @@ const W=Object.fromEntries(Object.entries({
 const hard=h=>/[ーっ]|^(すいえい|すなどけい|きいろ|かきごおり|ひこうき|ほうき)$/.test(h);
 const M=[['f','まえに だす','べーっと まえに だすよ',[['f','べー']]],['rl','みぎ・ひだり','みぎ、ひだりの じゅんばんだよ',[['r','みぎ'],['l','ひだり']]],
 ['u','うえ','うえの くちびるに タッチ',[['u','うえ']]],['c','ぐるり','くちびるを ぐるっと なめるよ',[['c','ぐるり']]]];
-const ST=['\u{1F682}','\u{1F680}','\u{1F996}','\u{1F981}','\u{1F42C}','\u{1F418}','\u{1F988}','\u{1F422}','\u{1F692}','\u{1F681}','⚽','⚾','\u{1F308}','\u{1F369}','\u{1F427}','\u{1F419}','\u{1F98B}','\u{1F451}','\u{1F69C}','\u{1F433}','\u{1F995}','\u{1F95A}','\u{1F684}','\u{1F683}','\u{1F3C6}','\u{1F9E2}','\u{1F950}','\u{1F35E}'];
+const ST='🚂 🚀 🦖 🦁 🐬 🐘 🦈 🐢 🚒 🚁 ⚽ ⚾ 🌈 🍩 🐧 🐙 🦋 👑 🚜 🐳 🦕 🥚 🚄 🚃 🏆 🧢 🥐 🍞 🚓 🚑 🚌 ✈️ 🚢 🐶 🐱 🐰 🐼 🐻 🐵 🦒 🦓 🐨 🐠 🐡 🦀 🦑 🦐 🐚 🦞 🐊 🦎 🐞 🐝 🐛 🐜 🦗 🐌 🏀 🏐 🎾 🏉 🏓 🏸 ⛳ 🥇 🍎 🍓 🍉 🍙 🍣 🍕 🍔 🍦 🍰 ☀️ 🌙 ⭐ ⛄ ⚡ ☁️ 🌻 🌸 🍁 🌊 🌋 💎 🎁 🎈 🎸 🥁 🎺 🤖 🧸 🪀 🎨 🔔'.split(' ');
 let S={s:'す',lv:9,skin:'train',hold:3,rep:5,snd:true,hard:false,moves:['f','rl'],acam:true,blv:'e',bn:'うさぎ',pl:[],mk:null,st:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!S.dev)S.dev=Math.random().toString(36).slice(2,8);
@@ -519,7 +539,7 @@ const home=()=>{
   for(const b of [$('ps'),$('pk')])b.setAttribute('aria-pressed',b.dataset.s===S.s);
   const have=new Set(shared.map(x=>x.id)),all=[...shared,...S.st.filter(x=>!have.has(x.id))].sort((a,b)=>a.t-b.t);
   const mine=got(),gt5=Math.min(EARN,gotToday().length);$('td5').textContent=`きょう ${gt5} / ${EARN}まい`;
-  $('album').innerHTML=mine.length?mine.map(x=>`<span>${ST[x.i]||''}</span>`).join(''):store==='wait'?'<p>よみこみちゅう…</p>':'<p>あそびおわると、ここに シールが たまるよ</p>';
+  album();
   $('sh').hidden=!(all.length&&(store==='none'||failed));$('sh').textContent='このスマホで集めた新しいシールは、まだ共有されていません。';
   jersey();const w=wallet();$('blk').className=w.can?'can':'';$('bg').innerHTML=Array.from({length:PRICE},(_,i)=>`<i class="${i<w.left?'on':''}"></i>`).join('');
   $('bt2').innerHTML=w.can?'あそぶ':store==='wait'?'よみこみ<br>ちゅう':w.full?'また<br>あした':`あと<br>${PRICE-w.left}まい`;$('blk').setAttribute('aria-label','ブロックタイム。'+(w.can?'あそべるよ':w.full?'また あした':`あと ${PRICE-w.left}まい`));
@@ -649,6 +669,22 @@ const hold=async()=>{
 };
 $('g2').onclick=()=>{T=M.filter(m=>S.moves.includes(m[0]));ti=0;G={g:'b'};show('tongue');camWant=S.acam;cw=camWant?Promise.race([camOn(true),wait(6000)]):Promise.resolve();move()};
 
+// ---- シールずかん：8つの なかま × 12しゅるい（「おとの でんしゃ」「とけいの えき」で共通。番号は記録に入っているので、並びは変えずに後ろへ足す） ----
+const CATS=[["のりもの",[22,0,23,8,9,18,1,28,29,30,31,32]],["どうぶつ",[3,5,14,33,34,35,36,37,38,39,40,41]],["うみの なかま",[4,6,7,15,19,42,43,44,45,46,47,48]],["きょうりゅう と むし",[2,20,21,16,49,50,51,52,53,54,55,56]],["スポーツ",[10,11,24,25,57,58,59,60,61,62,63,64]],["たべもの",[13,26,27,65,66,67,68,69,70,71,72,73]],["しぜん と おてんき",[12,74,75,76,77,78,79,80,81,82,83,84]],["おもちゃ と おたから",[17,85,86,87,88,89,90,91,92,93,94,95]]];
+const cnt=()=>{const m=new Map();for(const x of got())m.set(+x.i,(m.get(+x.i)||0)+1);return m};
+const album=()=>{const m=cnt(),k=[...m.keys()].filter(i=>ST[i]).length;$('album').className='cats';
+  $('album').innerHTML=CATS.map(([n,l],c)=>{const h=l.filter(i=>m.has(i));return `<button data-c="${c}" class="${h.length===l.length?'full':''}"><span class="${h.length?'':'non'}">${ST[h[0]??l[0]]}</span><b>${n}</b><i>${h.length===l.length?'👑 ':''}${h.length} / ${l.length}</i></button>`}).join('');
+  $('bksum').textContent=`いま ${got().length}まい・${k} / ${ST.length}しゅるい`};
+let bkc=0;const book=(c,pon=-1)=>{
+  bkc=(c+CATS.length)%CATS.length;const m=cnt(),[n,l]=CATS[bkc],h=l.filter(i=>m.has(i)).length;
+  $('bkt').textContent=n;$('bkn').textContent=h===l.length?'👑 ぜんぶ そろったよ！':`${h} / ${l.length} しゅるい`;$('bkg').className=h===l.length?'full':'';
+  $('bkg').innerHTML=l.map(i=>`<div class="${m.has(i)?'':'non'}${i===pon?' pon':''}"><span class="emo">${ST[i]}</span>${m.get(i)>1?`<i>×${m.get(i)}</i>`:''}</div>`).join('');$('book').hidden=false};
+$('album').onclick=e=>{const b=e.target.closest('button');if(b)book(+b.dataset.c)};
+$('bkp').onclick=()=>book(bkc-1);$('bkx').onclick=()=>book(bkc+1);$('bkc').onclick=()=>{$('book').hidden=true};$('book').onclick=e=>{if(e.target===$('book'))$('book').hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('book').hidden=true});
+// えらぶ3まい：べつべつの なかまから。まだ持っていないものを出やすくする
+const pick3=()=>{const m=cnt(),no=c=>CATS[c][1].filter(i=>!m.has(i)),cs=mix(CATS.map((_,c)=>c)).sort((a,b)=>!!no(b).length-!!no(a).length).slice(0,3);
+  return mix(cs.map((c,k)=>{const n=no(c),p=n.length&&(k===0||Math.random()<.75)?n:CATS[c][1];return p[Math.random()*p.length|0]})).map(i=>`<button data-i="${i}" class="emo" aria-label="${CATS.find(c=>c[1].includes(i))[0]}の シール">${ST[i]}${m.has(i)?'':'<small>はじめて！</small>'}</button>`).join('')};
 // ごほうび
 const prize=()=>{
   show('prize');const first=say('がんばった','よく がんばったね！');
@@ -659,7 +695,7 @@ const prize=()=>{
     $('three').innerHTML=gotToday().slice(0,EARN).map(x=>`<span class="emo">${ST[x.i]||''}</span>`).join('');
     first.then(()=>{if(me===run)say('しーるおわり','今日のシールは全部もらったよ')});return;
   }
-  $('three').innerHTML=mix(ST.map((_,i)=>i)).slice(0,3).map(i=>`<button data-i="${i}" class="emo" aria-label="このシール">${ST[i]}</button>`).join('');
+  $('three').innerHTML=pick3();
 };
 $('pg').onclick=()=>show('home');
 // ブロックタイム：シール5枚で3分。ゲームは別ページ（moko-block.html）を上に重ねて開く
@@ -696,7 +732,7 @@ $('bh').onclick=async e=>{
 };
 for(const i of ['be','bnn'])$(i).onchange=()=>{S.blv=$('be').checked?'e':'n';saveSet()};
 $('bnm').onchange=()=>{S.bn=$('bnm').value.trim().slice(0,8)||'うさぎ';$('bnm').value=S.bn;saveSet()};
-$('three').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!FAM)return show('home');const t=Date.now();S.st.push({id:`${S.dev}-${t}`,i:+b.dataset.i,t,...G});save();show('home');flush();const w=wallet();if(w.can&&w.left===PRICE)say('ぶろできる','ブロックで遊べるよ！')};
+$('three').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!FAM)return show('home');const t=Date.now();S.st.push({id:`${S.dev}-${t}`,i:+b.dataset.i,t,...G});save();show('home');flush();book(CATS.findIndex(c=>c[1].includes(+b.dataset.i)),+b.dataset.i);const w=wallet();if(w.can&&w.left===PRICE)say('ぶろできる','ブロックで遊べるよ！')};
 
 // 録音モード
 // e:絵 k:保存の名前 t:言うことば u:どこで鳴るか g:見出し
