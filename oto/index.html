@@ -62,6 +62,13 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 #tn1{background:#fff3c4;color:#5a3b00}#tn1 .big{width:100%;margin-top:10px;font-size:22px}
 </style>
 <main id="home" class="scr">
+<style>
+/* 「おとと とけい」（seal2 フォルダ）の中で開いたときだけ出る、切り替えボタン */
+#tabs{width:100%;max-width:560px;display:flex;gap:5px;padding:5px;border-radius:22px;background:#1f6fa8}
+#tabs button{flex:1;min-height:60px;padding:4px 8px;border-radius:17px;background:none;color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:9px}
+#tabs svg{width:38px;height:38px;flex:none}#tabs button[aria-pressed=true]{background:#fff;color:#14284b}
+</style>
+<div id="tabs" role="group" aria-label="あそびを えらぶ" hidden><button data-k="oto" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32V18Q4 7 16 7H36V32Z" fill="#e2362f"/><path d="M4 26H36V32H4Z" fill="#a81f1a"/><path d="M9 18Q10 11 17 11H20V18ZM24 11H32V18H24Z" fill="#d9f3ff"/><circle cx="12" cy="33" r="4.500" fill="#17324a" stroke="#fff"/><circle cx="28" cy="33" r="4.500" fill="#17324a" stroke="#fff"/></svg>おと</button><button data-k="tokei" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 13Q5 4 14 5ZM35 13Q35 4 26 5Z" fill="#d92b25"/><circle cx="20" cy="22" r="14.500" fill="#fff" stroke="#14284b" stroke-width="3"/><path d="M20 22L14 17" stroke="#d92b25" stroke-width="3.500" stroke-linecap="round"/><path d="M20 22V12" stroke="#1763c6" stroke-width="3" stroke-linecap="round"/></svg>とけい</button></div>
 <h1>おとの でんしゃ</h1>
 <svg viewBox="0 0 620 215" aria-hidden="true">
 <circle cx="540" cy="45" r="32" fill="#ffd23e"/><g fill="#fff"><ellipse cx="110" cy="45" rx="58" ry="17"/><ellipse cx="130" cy="32" rx="30" ry="20"/><ellipse cx="390" cy="28" rx="46" ry="12"/></g>
@@ -280,6 +287,7 @@ const LOK=/^[\w-]{20,}\.[\w-]{16,}$/,mem=k=>{try{const o=localStorage.getItem(k)
 const LINK=(()=>{const h=location.hash.slice(1);if(LOK.test(h)){keep('oto-link',h);return h}return mem('oto-fam')||mem('oto-link')})();
 const BOOT={gas:LINK.split('.')[0],key:LINK.split('.')[1]||'',role:'',links:null};
 addEventListener('hashchange',()=>location.reload());
+const UP=(()=>{try{return parent!==window&&parent.duo||null}catch(e){return null}})(); // 「おとと とけい」の中で開いているとき、その外側
 let FAM=true; // 開いたあと、GASの返事で家族用か先生用かが決まる
 {
 const API=window.OTO_API||`https://script.google.com/macros/s/${BOOT.gas}/exec`;
@@ -320,7 +328,7 @@ const snap=p=>{
 };
 const tell=p=>{for(const s of subs)if(!p||s.p===p)s.f(snap(s.p))};
 const pull=async()=>{
-  const w=wrote;last=Date.now();const n=await rpc('boot');if(n.role){FAM=n.role==='family';BOOT.role=n.role;if(FAM)keep('oto-fam',LINK);BOOT.links=FAM&&n.keys?Object.fromEntries(Object.entries(n.keys).map(([k,v])=>[k,location.href.split('#')[0]+'#'+BOOT.gas+'.'+v])):null;window.otoRole&&window.otoRole()}if(w!==wrote)return; // 読んでいる間に書いたら、古いので使わない
+  const w=wrote;last=Date.now();const n=await rpc('boot');if(n.role){FAM=n.role==='family';BOOT.role=n.role;if(FAM)keep('oto-fam',LINK);BOOT.links=FAM&&n.keys?Object.fromEntries(Object.entries(n.keys).map(([k,v])=>[k,UP&&UP.link&&k==='family'?UP.link:location.href.split('#')[0]+'#'+BOOT.gas+'.'+v])):null;window.otoRole&&window.otoRole()}if(w!==wrote)return; // 読んでいる間に書いたら、古いので使わない
   for(const k in B.voices)if(!(k in n.voices))n.voices[k]=0;
   if(n.settings.moves)n.settings.acam=!n.settings.moves.includes('カメラなし');
   B=n;tell();warm();
@@ -374,8 +382,11 @@ const db={doc,collection:p=>({doc:id=>doc(p+'/'+id),onSnapshot:f=>{subs.push({p,
 const first=(async()=>{for(let i=0;i<3;i++){try{await pull();return db}catch(e){await nap(1500*(i+1))}}return null})();
 window.claude={use:async n=>n==='db'?first:n==='user'?{id:async()=>null}:null};
 // ほかのスマホで増えた分を読み直す
-const again=ms=>{if(!document.hidden&&Date.now()-last>ms)first.then(d=>d&&pull().catch(()=>{}))};
+const again=ms=>{if(!document.hidden&&!window.duoOff&&Date.now()-last>ms)first.then(d=>d&&pull().catch(()=>{}))};
 document.addEventListener('visibilitychange',()=>again(20000));setInterval(()=>again(170000),30000);
+// 切り替えたとき：もう一方で増えた記録を先に足しておき（duoAdd）、あとで本物を読み直す（duoPull）
+window.duoAdd=(st,pl)=>{const j=(a,b)=>{const h=new Set(a.map(x=>x.id));return[...a,...b.filter(x=>!h.has(x.id))]};B={...B,stickers:j(B.stickers,st),plays:j(B.plays,pl)};if(last)first.then(()=>{tell('stickers');tell('plays')})};
+window.duoPull=()=>first.then(d=>d&&pull());window.duoAt=()=>last;
 let mh=null;window.mokoHtml=()=>mh=mh||fetch('moko.html').then(r=>{if(!r.ok)throw 0;return r.text()}).catch(e=>{mh=null;throw e});
 first.then(()=>nap(4000)).then(()=>window.mokoHtml()).catch(()=>{});
 }
@@ -479,6 +490,7 @@ let plays=[],psend=false,pready=false; // シールを使った記録：plays/<i
 const PRICE=5,DAYMAX=10,EARN=10; // 1回に使う枚数／1日に使える枚数／1日にもらえる枚数
 // i が 0 以上＝シールをもらった練習、-1＝もらい終わったあとの練習（記録だけ）
 const got=()=>{const h=new Set(shared.map(x=>x.id));return [...shared,...S.st.filter(x=>!h.has(x.id))].filter(x=>!(x.i<0)).sort((a,b)=>a.t-b.t)};
+const all2=()=>{const h=new Set(shared.map(x=>x.id));return [...shared,...S.st.filter(x=>!h.has(x.id))]};
 const gotToday=()=>got().filter(x=>isToday(x.t));
 // 「どこかな？」「べろ たいそう」は、それぞれ1日 PLAYMAX 回まで（最後までやった回数）。先生用は数えない
 const PLAYMAX=2,doneN=g=>{const h=new Set(shared.map(x=>x.id)),d=new Date().toDateString();
@@ -889,6 +901,10 @@ if(BOOT.links){$('lk').hidden=false;
   for(const [b,k,n] of [['lf','family','家族用'],['ls','sensei','先生用']])$(b).onclick=async()=>{const x=$('lx');x.hidden=false;x.value=BOOT.links[k];const ok=await copy(x.value,x);$('lm').textContent=ok?n+'のリンクをコピーしました。':'コピーできませんでした。上のリンクを長押ししてコピーしてください。'}}
 };
 if(!LINK){$('tn1').hidden=false;$('tn1').textContent='家族用か先生用のリンクから開いてください。'}
+if(UP){$('tabs').hidden=false;$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)UP.go(b.dataset.k)}}
+window.duoApp={rows:()=>({st:all2().map(({id,i,t})=>({id,i,t})),pl:used(),skin:S.skin}),left:()=>S.st.length+S.pl.length,at:()=>duoAt(),pull:()=>duoPull(),
+  add:o=>{duoAdd(o.st,o.pl);S.skin=o.skin;save();home()},on:()=>{window.duoOff=false;home()},off:()=>{window.duoOff=true;stop()}};
 home();
+if(UP)UP.ready('oto');
 }
 </script></body></html>
