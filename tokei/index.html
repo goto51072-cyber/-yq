@@ -39,11 +39,11 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 #ima{background:#fff;border-radius:18px;padding:4px 14px;font-size:19px;font-weight:900;line-height:1.3;text-align:center;position:relative}
 .games{display:grid;gap:10px;width:100%;max-width:560px}
 .games button{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:2px 14px;text-align:left;color:#fff;font-size:24px;font-weight:900;line-height:1.2;border-radius:24px;padding:8px 16px 8px 10px}
-.games svg{width:64px;height:64px;display:block;grid-row:span 2}.games b{align-self:end;font-weight:900}.games em{font-style:normal;font-size:17px;background:#fff;border-radius:12px;padding:3px 12px;justify-self:start;align-self:start}
+.games svg{width:64px;height:64px;display:block;grid-row:span 3}.games b{align-self:end;font-weight:900}.games em{font-style:normal;font-size:17px;background:#fff;border-radius:12px;padding:3px 12px;justify-self:start;align-self:start}
 #g-s{background:var(--red);box-shadow:0 5px 0 #951612}#g-s em{color:var(--red)}#g-l{background:var(--blue);box-shadow:0 5px 0 #0d3f82}#g-l em{color:var(--blue)}#g-b{background:#6b3fb0;box-shadow:0 5px 0 #46277a}#g-b em{color:#6b3fb0}
 .pick{display:flex;align-items:center;justify-content:center;gap:5px;background:#fff;border-radius:22px;padding:7px}
 .pick i{width:3px;height:40px;border-radius:2px;background:#d6dce8;margin:0 2px}#skins{display:flex;gap:5px}
-.games b{display:flex;align-items:center;justify-content:space-between;gap:8px}.pip{display:flex;gap:4px}.pip i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffffb0}.pip i.on{background:var(--sun);box-shadow:none}
+.games b{display:flex;align-items:center;justify-content:space-between;gap:8px}.nk{font-style:normal;font-size:16px;line-height:1.3}.games .end{filter:saturate(.4);opacity:.75}.pip{display:flex;gap:4px}.pip i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffffb0}.pip i.on{background:var(--sun);box-shadow:none}
 .pick button{width:48px;height:56px;padding:4px;background:#e9edf5;border-radius:15px;display:grid;place-items:center;line-height:1;font-size:15px;color:#7d6410}
 .pick button[aria-pressed=true]{background:var(--wall);color:var(--ink)}#skins svg{width:100%;height:46px;display:block}
 #blk{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;max-width:560px;min-height:78px;padding:8px 14px 8px 10px;border-radius:24px;text-align:left}
@@ -151,7 +151,7 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 <small>自動のときは、2回つづけて合わせて10問中9問以上できたら1つ上がり、5問中2問以下なら1つ下がります。ヒントを見た正解は、上げるときには数えません。−と＋を押すと、そのステップから始めます。</small>
 <small>5問の中には、前のステップの復習が1〜2問入ります。まちがえた問題は、同じコースを次に遊ぶときにもう一度出ます。</small></section>
 <section class="panel"><h2>ブロックタイム</h2>
-<small>シール5枚で3分あそべます。シールは5問でひとつ、1日10枚まで（練習は何回でもできます）。使ってもシール帳の絵は消えません。シールも、1日の枚数と回数も、「おとの でんしゃ」と共通です。記録は「おとの でんしゃ きろく」スプレッドシートに残ります。</small>
+<small>シール5枚で3分あそべます。シールは5問でひとつ、1日10枚まで。遊べるのは、時計の3つのコースも、でんしゃの2つのゲームも、それぞれ1日2回までです。使ってもシール帳の絵は消えません。シールも、1日の枚数と回数も、「おとの でんしゃ」と共通です。記録は「おとの でんしゃ きろく」スプレッドシートに残ります。</small>
 <p id="bz"></p><div id="bh"></div>
 <fieldset><legend>1日に遊べる回数</legend><label><input type="radio" name="pm" id="p1" value="1">1回</label><label><input type="radio" name="pm" id="p2" value="2">2回</label></fieldset>
 <fieldset><legend>ブロックのむずかしさ</legend><label><input type="radio" name="blv" id="be" value="e">やさしい（ヒントつき）</label><label><input type="radio" name="blv" id="bnn" value="n">ふつう</label></fieldset>
@@ -279,7 +279,7 @@ const fun=m=>m+(m&&[0,1,3,4,6,8].includes(m%10)?'ぷん':'ふん'),H=h=>`<b clas
 const both=(h,m)=>H(h)+(m?' '+(half()&&m===30?'<b class="m">はん</b>':Mi(m)):'');
 
 // ---- シールとブロック（漢字・おとの でんしゃと同じ決まり） ----
-const PRICE=5,EARN=10;let shared=[],plays=[],on=false,store='wait',pready=false,wrote=0,sending=false,psend=false,failed=false,wq=Promise.resolve();
+const PRICE=5,EARN=10,PLAYMAX=2;let shared=[],plays=[],on=false,store='wait',pready=false,wrote=0,sending=false,psend=false,failed=false,wq=Promise.resolve();
 const isToday=t=>new Date(+t).toDateString()===new Date().toDateString(),sum=a=>a.reduce((n,x)=>n+(+x.n||0),0);
 const join=(a,b)=>{const h=new Set(a.map(x=>x.id));return [...a,...b.filter(x=>!h.has(x.id))].sort((x,y)=>x.t-y.t)};
 const all=()=>join(shared,S.st),got=()=>all().filter(x=>!(x.i<0)),gotToday=()=>got().filter(x=>isToday(x.t)),used=()=>join(plays,S.pl);
@@ -330,7 +330,7 @@ const VL=[...[['ok','せいかい！','正解！','正解したとき'],['ganba'
   ['q1','なんじかな？','何時かな？','短い針の問題と、両方のステップ2までの問題'],['q2','なんぷんかな？','なんぷんかな？','長い針の問題'],['q3','なんじ なんぷんかな？','何時なんぷんかな？','両方のステップ3からの問題'],
   ['mij','みじかい はりは','短い針は。','まちがえたとき。このあとに「○時」が続く'],['nag','ながい はりは','長い針は。','まちがえたとき。このあとに「○分」が続く'],['ima','いまは','今は。','ホームの時計を押したとき'],
   ['can','ブロックで あそべるよ！','ブロックで遊べるよ！','シールが5枚たまったとき'],['use','シールを ごまい つかって あそぶ？','シールを5枚使って遊ぶ？','ブロックタイムを押したとき'],['mada','シールを ごまい あつめてね','シールを5枚集めてね。','シールが足りないとき'],
-  ['asu','また あした あそぼうね','また明日遊ぼうね。','ブロックの回数が終わったとき'],['owari','きょうの シールは ぜんぶ もらったよ','今日のシールは全部もらったよ。','1日10枚もらったあと']].map(([k,t,c,u])=>vl(k,t,c,t,'かけ声',u)),
+  ['asu','また あした あそぼうね','また明日遊ぼうね。','ブロックやコースの、今日の回数が終わったとき'],['owari','きょうの シールは ぜんぶ もらったよ','今日のシールは全部もらったよ。','1日10枚もらったあと']].map(([k,t,c,u])=>vl(k,t,c,t,'かけ声',u)),
   ...HR.slice(1).map((r,i)=>vl('h'+(i+1),`${i+1}じ`,`${i+1}時。`,r,'○時','答えを読むとき')),
   ...HR.slice(1).map((r,i)=>vl('hh'+(i+1),`${i+1}じ はん`,`${i+1}時半。`,r+'はん','○時半','両方のステップ2の答えを読むとき')),
   ...[1,0].flatMap(f=>Array.from({length:60},(_,m)=>m).filter(m=>(m%5===0)==f).map(m=>vl('m'+m,fun(m),mr(m)+'。',mr(m),f?'5分とび':EX,'答えを読むとき')))];
@@ -352,17 +352,21 @@ const steps=()=>{for(const c of 'slb'){const k=cur(c),n=STEP[c].length;$('g-'+c)
     $('sv-'+c).textContent=`${k} / ${n}`;$('sd-'+c).textContent=STEP[c][k-1];$('sm-'+c).disabled=k<2;$('sp-'+c).disabled=k>=n}
   $('au').checked=auto()};
 
+// ---- 1日に遊べる回数：コースごとに PLAYMAX 回（でんしゃの2つのゲームと合わせて10回＝シール10枚） ----
+const doneN=c=>all().filter(x=>x.g===c&&isToday(x.t)).length;
+const plays2=()=>{for(const c of 'slb'){const a=PLAYMAX-doneN(c),b=$('g-'+c);b.classList.toggle('end',a<1);b.querySelector('.nk').textContent=a>0?`きょう あと${a}かい`:'また あした'}};
+
 // ---- ホーム ----
 const show=id=>{stop();if(id==='rec')ac();for(const m of document.querySelectorAll('main'))m.hidden=m.id!==id;scrollTo(0,0);home()};
 const NAME={s:'みじかい はり',l:'ながい はり',b:'りょうほう'};
-$('g-s').innerHTML=clock({h:3,l:0})+'<b>みじかい はり<span class="pip"></span></b><em>なんじ？</em>';$('g-l').innerHTML=clock({m:15,s:0})+'<b>ながい はり<span class="pip"></span></b><em>なんぷん？</em>';$('g-b').innerHTML=clock({h:3,m:30})+'<b>りょうほう<span class="pip"></span></b><em>なんじ なんぷん？</em>';
+$('g-s').innerHTML=clock({h:3,l:0})+'<b>みじかい はり<span class="pip"></span></b><em>なんじ？</em><i class="nk"></i>';$('g-l').innerHTML=clock({m:15,s:0})+'<b>ながい はり<span class="pip"></span></b><em>なんぷん？</em><i class="nk"></i>';$('g-b').innerHTML=clock({h:3,m:30})+'<b>りょうほう<span class="pip"></span></b><em>なんじ なんぷん？</em><i class="nk"></i>';
 $('skins').innerHTML=Object.entries({train:'でんしゃ',dino:'きょうりゅう',ball:'やきゅう'}).map(([k,n])=>`<button data-k="${k}" aria-label="${n}">${LEAD[k]}</button>`).join('');
 const nowT=()=>{const d=new Date();return{h:d.getHours()%12||12,m:d.getMinutes()}};
 const clockNow=()=>{const n=nowT();$('now').innerHTML=clock({...n,label:`いまは ${n.h}じ ${fun(n.m)}`});$('ima').innerHTML=`いま<br>${H(n.h)} ${Mi(n.m)}`};
 const home=()=>{
   $('vn').textContent=`${VL.filter(w=>live(w.k)).length} / ${VL.length} 登録ずみ`;clockNow();$('rn').innerHTML=LEAD[S.skin];
   for(const b of $('skins').children)b.setAttribute('aria-pressed',b.dataset.k===S.skin);
-  steps();
+  steps();plays2();
   const mine=got();$('td5').textContent=`きょう ${Math.min(EARN,gotToday().length)} / ${EARN}まい`;
   album();
   const w=wallet();$('blk').className=w.can?'can':'';$('bg').innerHTML=Array.from({length:PRICE},(_,i)=>`<i class="${i<w.left?'on':''}"></i>`).join('');
@@ -465,7 +469,7 @@ $('ans').onclick=async e=>{
   }
 };
 $('next').onclick=()=>{if(++qi<Q.length)ask();else prize()};
-for(const k of ['s','l','b'])$('g-'+k).onclick=()=>{g=k;const c=cur(k);Q=deal(c);qi=0;G={g,st:c,ok:0,h:0,n:Q.length};
+for(const k of ['s','l','b'])$('g-'+k).onclick=()=>{if(doneN(k)>=PLAYMAX){stop();return say(['asu'],'また明日遊ぼうね')}g=k;const c=cur(k);Q=deal(c);qi=0;G={g,st:c,ok:0,h:0,n:Q.length};
   $('trk').innerHTML=[1,2,3,4,5].map(i=>`<i style="left:${i*20}%"></i>`).join('')+`<span style="left:0" class="${S.skin==='ball'?'':'flip'}">${LEAD[S.skin]}</span>`;show('quiz');ask()};
 
 // ---- 声の登録 ----

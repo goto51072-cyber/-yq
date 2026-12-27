@@ -121,7 +121,7 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 <button id="gr">おうちの人の声を録音する</button>
 <details class="panel" open><summary>練習の記録</summary><div id="log"></div></details>
 <details class="panel" open><summary>ブロックタイム</summary>
-<small>シール5枚で3分あそべます。遊べるのは1日2回まで。シールがもらえるのは1日10枚まで。「どこかな？」と「べろ たいそう」は、それぞれ1日3回まで。使ってもシール帳の絵は消えません。</small>
+<small>シール5枚で3分あそべます。遊べるのは1日2回まで。シールがもらえるのは1日10枚まで。「どこかな？」と「べろ たいそう」は、それぞれ1日2回まで（時計の3つのコースも2回ずつ。合わせて10回で、シール10枚です）。使ってもシール帳の絵は消えません。</small>
 <p id="bz"></p><div id="bh"></div>
 <fieldset><legend>むずかしさ</legend><label><input type="radio" name="blv" id="be" value="e">やさしい（ヒントつき）</label><label><input type="radio" name="blv" id="bnn" value="n">ふつう</label></fieldset>
 <label>ゲームの名前<input id="bnm" maxlength="8" autocomplete="off"></label><small>本名ではなくニックネームで。8文字まで。</small></details>
@@ -481,7 +481,7 @@ const PRICE=5,DAYMAX=10,EARN=10; // 1回に使う枚数／1日に使える枚数
 const got=()=>{const h=new Set(shared.map(x=>x.id));return [...shared,...S.st.filter(x=>!h.has(x.id))].filter(x=>!(x.i<0)).sort((a,b)=>a.t-b.t)};
 const gotToday=()=>got().filter(x=>isToday(x.t));
 // 「どこかな？」「べろ たいそう」は、それぞれ1日 PLAYMAX 回まで（最後までやった回数）。先生用は数えない
-const PLAYMAX=3,doneN=g=>{const h=new Set(shared.map(x=>x.id)),d=new Date().toDateString();
+const PLAYMAX=2,doneN=g=>{const h=new Set(shared.map(x=>x.id)),d=new Date().toDateString();
   if(store==='wait')return S.dn&&S.dn.d===d?S.dn[g]||0:0; // 読みこみ中は、この端末が覚えている回数で見る
   return [...shared,...S.st.filter(x=>!h.has(x.id))].filter(x=>x.g===g&&isToday(x.t)).length};
 const playOK=g=>!FAM||doneN(g)<PLAYMAX;
