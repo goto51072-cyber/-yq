@@ -43,6 +43,7 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 #skins button{width:60px;padding:5px}#skins svg{height:100%;width:100%;display:block}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:560px}
 .games button{display:grid;justify-items:center;align-content:center;gap:6px;padding:12px 6px;border-radius:26px;line-height:1.2;font-size:clamp(20px,5.6vw,26px)}.games svg{width:84px;height:84px;display:block}.games span{background:#fff;border-radius:22px;padding:7px}
+.games .nk{font-style:normal;font-size:16px;background:#fff;color:#17324a;border-radius:99px;padding:3px 12px}.games .nk:empty{display:none}.games .end>span,.games .end>svg{opacity:.45}.games button.end{filter:saturate(.45)}
 .games #g2{background:#ff8a1f;box-shadow:0 5px 0 #b85a06;color:#2b1500}
 .panel{width:100%;max-width:620px;background:#fff;border-radius:22px;padding:14px 18px}
 .panel h2{font-size:20px}
@@ -71,7 +72,7 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 <g fill="#17324a"><circle cx="95" cy="184" r="13"/><circle cx="180" cy="184" r="13"/><circle cx="262" cy="184" r="13"/><circle cx="325" cy="184" r="13"/><circle cx="402" cy="184" r="13"/><circle cx="465" cy="184" r="13"/></g>
 </svg>
 <p class="panel" id="tn1" hidden>先生用の画面です。自由に遊べます。シール・記録・設定は変わりません。</p>
-<div class="games"><button class="big" id="g1"><span id="gi"></span>どこかな？</button><button class="big" id="g2"><span><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 24Q40 12 72 24Q70 58 40 58T8 24Z" fill="#6b1420" stroke="#e8877c" stroke-width="5" stroke-linejoin="round"/><path d="M26 36Q26 28 40 28T54 36V60Q54 76 40 76T26 60Z" fill="#ff6f86"/><path d="M40 36V60" stroke="#d94863" stroke-width="4" stroke-linecap="round"/></svg></span>べろ たいそう</button></div>
+<div class="games"><button class="big" id="g1"><span id="gi"></span>どこかな？<em class="nk" id="n1"></em></button><button class="big" id="g2"><span><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 24Q40 12 72 24Q70 58 40 58T8 24Z" fill="#6b1420" stroke="#e8877c" stroke-width="5" stroke-linejoin="round"/><path d="M26 36Q26 28 40 28T54 36V60Q54 76 40 76T26 60Z" fill="#ff6f86"/><path d="M40 36V60" stroke="#d94863" stroke-width="4" stroke-linecap="round"/></svg></span>べろ たいそう<em class="nk" id="n2"></em></button></div>
 <div class="pick" id="opt"><button id="ps" data-s="す">す</button><button id="pk" data-s="き">き</button><i></i><span id="skins"></span></div>
 <button id="blk"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="2.500"><rect x="4" y="34" width="26" height="26" rx="6" fill="#2f7fd6"/><rect x="32" y="34" width="26" height="26" rx="6" fill="#3aa655"/><rect x="4" y="6" width="26" height="26" rx="6" fill="#e0463f"/></g><path d="M46 5l4 8.500 9 1-6.500 6.500 1.500 9-8-4.500-8 4.500 1.500-9L33 14.500l9-1Z" fill="#ffd23e" stroke="#e0a400" stroke-width="2"/></svg><span><b>ブロックタイム</b><span id="bg"></span></span><em id="bt2"></em></button>
 <section class="panel"><h2>シールちょう<span id="td5"></span></h2><p id="bksum"></p><div id="album"></div><p id="sh" hidden></p></section>
@@ -120,7 +121,7 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 <button id="gr">おうちの人の声を録音する</button>
 <details class="panel" open><summary>練習の記録</summary><div id="log"></div></details>
 <details class="panel" open><summary>ブロックタイム</summary>
-<small>シール5枚で3分あそべます。遊べるのは1日2回まで。シールがもらえるのは1日10枚まで（練習は何回でもでき、記録も残ります）。使ってもシール帳の絵は消えません。</small>
+<small>シール5枚で3分あそべます。遊べるのは1日2回まで。シールがもらえるのは1日10枚まで。「どこかな？」と「べろ たいそう」は、それぞれ1日3回まで。使ってもシール帳の絵は消えません。</small>
 <p id="bz"></p><div id="bh"></div>
 <fieldset><legend>むずかしさ</legend><label><input type="radio" name="blv" id="be" value="e">やさしい（ヒントつき）</label><label><input type="radio" name="blv" id="bnn" value="n">ふつう</label></fieldset>
 <label>ゲームの名前<input id="bnm" maxlength="8" autocomplete="off"></label><small>本名ではなくニックネームで。8文字まで。</small></details>
@@ -479,6 +480,11 @@ const PRICE=5,DAYMAX=10,EARN=10; // 1回に使う枚数／1日に使える枚数
 // i が 0 以上＝シールをもらった練習、-1＝もらい終わったあとの練習（記録だけ）
 const got=()=>{const h=new Set(shared.map(x=>x.id));return [...shared,...S.st.filter(x=>!h.has(x.id))].filter(x=>!(x.i<0)).sort((a,b)=>a.t-b.t)};
 const gotToday=()=>got().filter(x=>isToday(x.t));
+// 「どこかな？」「べろ たいそう」は、それぞれ1日 PLAYMAX 回まで（最後までやった回数）。先生用は数えない
+const PLAYMAX=3,doneN=g=>{const h=new Set(shared.map(x=>x.id)),d=new Date().toDateString();
+  if(store==='wait')return S.dn&&S.dn.d===d?S.dn[g]||0:0; // 読みこみ中は、この端末が覚えている回数で見る
+  return [...shared,...S.st.filter(x=>!h.has(x.id))].filter(x=>x.g===g&&isToday(x.t)).length};
+const playOK=g=>!FAM||doneN(g)<PLAYMAX;
 const endWord=()=>gotToday().length<EARN?'シールを もらう':'おわり';
 const used=()=>{const h=new Set(plays.map(x=>x.id));return [...plays,...S.pl.filter(x=>!h.has(x.id))].sort((a,b)=>a.t-b.t)};
 const sum=a=>a.reduce((n,x)=>n+(+x.n||0),0),isToday=t=>new Date(+t).toDateString()===new Date().toDateString();
@@ -542,6 +548,8 @@ const dots=(el,n,on)=>el.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<o
 
 $('hc').innerHTML=[225,365].map((x,i)=>`<rect x="${x}" y="95" width="130" height="85" rx="12" fill="${i?'#ff8a1f':'#2878c8'}"/><rect x="${x+15}" y="108" width="100" height="42" rx="9" fill="#d9f3ff"/><text id="h${i}" x="${x+65}" y="142" text-anchor="middle" font-size="34" font-weight="900" fill="#17324a">${i?'き':'す'}</text>`).join('');
 const home=()=>{
+  if(store!=='wait'&&FAM){S.dn={d:new Date().toDateString(),t:doneN('t'),b:doneN('b')};save()}
+  for(const [b,n,g] of [['g1','n1','t'],['g2','n2','b']]){const a=PLAYMAX-doneN(g);$(b).classList.toggle('end',!playOK(g));$(n).textContent=!FAM?'':a>0?`きょう あと${a}かい`:'また あした'}
   $('gi').innerHTML=LEAD[S.skin];
   for(const b of $('skins').children)b.setAttribute('aria-pressed',b.dataset.k===S.skin);
   for(const b of [$('ps'),$('pk')])b.setAttribute('aria-pressed',b.dataset.s===S.s);
@@ -621,7 +629,7 @@ const decks={}; // 全部のことばが一巡するまで同じことばを出�
 const deal=()=>{const k=S.s+S.lv+S.hard,ok=W[S.s].filter(w=>{if(hard(w[1])&&!S.hard)return false;const n=split(w[1]).length;return S.lv===4?n>=4:n<=S.lv});
   let d=decks[k]||[];if(d.length<5)d=[...d,...mix(ok.filter(w=>!d.includes(w)))];decks[k]=d.slice(5);const q=d.slice(0,5);for(const w of q)clip(key(w[1]));return q};
 let G={}; // 今あそんでいるゲームの記録
-$('g1').onclick=()=>{Q=deal();G={g:'t',s:S.s,ok:0,n:Q.length};qi=0;show('train');ask()};
+$('g1').onclick=()=>{if(!playOK('t')){stop();return say('ぶろあした','また明日遊ぼうね')}Q=deal();G={g:'t',s:S.s,ok:0,n:Q.length};qi=0;show('train');ask()};
 
 // べろ たいそう
 let T=[],ti=0;
@@ -675,7 +683,7 @@ const hold=async()=>{
   $('tgo').hidden=false;$('tgo').textContent=ti+1<T.length?'つぎへ':endWord();
   $('tgo').onclick=()=>{if(++ti<T.length)move();else prize()};
 };
-$('g2').onclick=()=>{T=M.filter(m=>S.moves.includes(m[0]));ti=0;G={g:'b'};show('tongue');camWant=S.acam;cw=camWant?Promise.race([camOn(true),wait(6000)]):Promise.resolve();move()};
+$('g2').onclick=()=>{if(!playOK('b')){stop();return say('ぶろあした','また明日遊ぼうね')}T=M.filter(m=>S.moves.includes(m[0]));ti=0;G={g:'b'};show('tongue');camWant=S.acam;cw=camWant?Promise.race([camOn(true),wait(6000)]):Promise.resolve();move()};
 
 // ---- シールずかん：8つの なかま（「おとの でんしゃ」「とけいの えき」で共通。番号は記録に入っているので、並びは変えずに後ろへ足す） ----
 const CATS=[["のりもの",[22,0,23,8,9,18,1,28,29,30,31,32]],["どうぶつ",[3,5,14,33,34,35,36,37,38,39,40,41]],["うみの なかま",[4,6,7,15,19,42,43,44,45,46,47,48]],["きょうりゅう と むし",[2,20,21,16,49,50,51,52,53,54,55,56]],["スポーツ",[11,25,96,97,98,99,100,101,102,103,10,24,57,58,59,60,61,62,63,64]],["たべもの",[13,26,27,65,66,67,68,69,70,71,72,73]],["しぜん と おてんき",[12,74,75,76,77,78,79,80,81,82,83,84]],["おもちゃ と おたから",[17,85,86,87,88,89,90,91,92,93,94,95]]];
