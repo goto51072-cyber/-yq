@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>漢字と英語の シール帳</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="シール帳">
+<meta name="theme-color" content="#087d8f">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Andika:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#087d8f,#04303a);--deep:light-dark(#056373,#021f27);--foam:#eafcff;--page:light-dark(#ffd95a,#0d5563);--slot:light-dark(#b98a00,#5fb0bf);--pageink:light-dark(#3a2a00,#eafcff);--paper:light-dark(#fff,#f1efe6);--ink:#1c2a30;--red:#d93c28;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--foam);font:500 16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+h1,h2,p{margin:0}h1{font-weight:900;font-size:clamp(32px,7vw,48px);line-height:1.1}h2{font-weight:900;font-size:22px;line-height:1.3}
+.go{background:var(--red);color:#fff;font-weight:900;font-size:22px;border-radius:18px;padding:14px 22px;box-shadow:0 5px 0 #8f2112;width:100%}
+.go:disabled{background:var(--deep);color:var(--foam);box-shadow:none;cursor:default;transform:none}#todayN{font-weight:700}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8f2112}
+.sub{background:var(--foam);color:#05505d;font-weight:700;font-size:17px;border-radius:18px;padding:10px 18px;width:100%}
+main{max-width:1080px;margin:auto;padding:18px 16px 96px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#home{display:grid;gap:20px}
+.side{display:grid;gap:14px;align-content:start}
+.bar{height:16px;border-radius:9px;background:var(--deep);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:9px}
+.book{background:var(--page);color:var(--pageink);border-radius:10px 26px 26px 10px;padding:16px 14px 18px 30px;position:relative}
+.book::before{content:"";position:absolute;left:10px;top:16px;bottom:16px;width:8px;background:repeating-linear-gradient(var(--sea) 0 14px,transparent 14px 30px);border-radius:4px}
+.book header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+.slots h3{grid-column:1/-1;margin:10px 0 0;font-size:17px;font-weight:900}.slots h3:first-child{margin-top:0}.slots small{font-size:14px;font-weight:700}
+.slot{text-align:center;font-size:13px;line-height:1.25;font-weight:700}
+.slot div{aspect-ratio:1;border-radius:50%;border:2.5px dashed var(--slot);display:grid;place-items:center;font-size:22px;color:var(--slot);font-weight:900;margin:2px}
+.slot.on div{border-color:transparent;position:relative}.slot svg{width:112%;height:112%;margin:-6%;overflow:visible;display:block}
+.slot.on:nth-child(3n) svg{transform:rotate(-7deg)}.slot.on:nth-child(3n+1) svg{transform:rotate(6deg)}
+.slot.gold div{background:radial-gradient(#fff 20%,#fff0a8 55%,transparent 72%)}
+.slot b{position:absolute;right:-2px;bottom:-2px;background:var(--red);color:#fff;border-radius:12px;padding:1px 7px;font-size:13px}
+.slot.new svg{animation:stick .6s cubic-bezier(.2,1.6,.4,1)}@keyframes stick{from{scale:2.4;opacity:0}}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--deep);border-radius:16px;padding:4px}.seg button{border-radius:12px;font-weight:700;font-size:17px}.seg [aria-pressed=true]{background:var(--sun);color:#2c2100}
+.moko{background:light-dark(#c9f0d6,#174f3f);color:light-dark(#133d2b,#eafcff);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center}
+.moko svg{width:64px;grid-row:span 2}.moko b{word-break:keep-all;overflow-wrap:anywhere;font-weight:900;font-size:19px;line-height:1.3}.two{grid-column:1/-1;margin-top:8px;display:flex;gap:10px}.two:not(:has(button:not([hidden]))){display:none}.two .go{flex:1;font-size:19px;padding:12px 6px}#mkGo7{background:#6b3fb0;box-shadow:0 5px 0 #452478}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:200px}.five i{height:16px;border-radius:5px;border:2px solid light-dark(#3a8a63,#6fc29b)}.five .on{background:var(--sun);border-color:light-dark(#b98a00,var(--sun))}
+#play{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;background:#5fbf8f}
+@media(min-width:680px){#home{grid-template-columns:minmax(250px,2fr) 3fr;align-items:start;gap:28px}.slots{grid-template-columns:repeat(6,minmax(0,1fr))}main{padding-top:30px}}
+@media(min-width:680px) and (max-width:900px){.slots{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<main>
+<section id="home">
+ <div class="side">
+  <h1 style="font-size:clamp(30px,6vw,46px)"><span style="white-space:nowrap">漢字と英語の</span> <span style="white-space:nowrap">シール帳</span></h1>
+  <div class="seg" id="tabs" role="group" aria-label="教科"><button data-s="k">漢字</button><button data-s="e">英語</button></div>
+  <p id="rule"></p>
+  <div class="seg" id="seg" role="group" aria-label="学年" hidden></div>
+  <div class="seg" id="segE" role="group" aria-label="コース" hidden><button data-c="1">単語</button><button data-c="2">短い文</button><button data-c="3">質問</button><button data-c="0">まぜる</button></div>
+  <button class="go" id="start">10問 ちょうせん</button>
+  <p id="todayN"></p>
+  <button class="sub" id="weak"></button>
+  <div class="moko"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="2"><rect x="2" y="42" width="20" height="20" rx="5" fill="#e0463f"/><rect x="22" y="42" width="20" height="20" rx="5" fill="#2f7fd6"/><rect x="42" y="42" width="20" height="20" rx="5" fill="#f2bd1d"/><rect x="22" y="22" width="20" height="20" rx="5" fill="#3aa655"/><rect x="42" y="22" width="20" height="20" rx="5" fill="#ec6a9c"/><rect x="42" y="2" width="20" height="20" rx="5" fill="#8650c4"/></g></svg><b id="mkT"></b><div class="five" id="mkD"></div><div class="two"><button class="go" id="mkGo">3分 あそぶ</button><button class="go" id="mkGo7">まとめて 7分</button></div></div>
+  <div><p id="readN"></p><div class="bar"><i id="readBar"></i></div></div>
+ </div>
+ <div class="book"><header><h2>わたしのシール</h2><span id="stN"></span></header><div class="slots" id="slots"></div></div>
+</section>
+
+<style>
+#quiz{position:fixed;inset:0;background:var(--sea);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:12px 16px 18px;overflow:auto;z-index:5}
+#quiz>*{width:100%;max-width:760px;margin-inline:auto}
+.top{display:flex;align-items:center;gap:10px}.top button{padding:0 10px;font-weight:700}
+.dots{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.dots i{height:14px;border-radius:7px;background:var(--deep);font-style:normal}
+.dots .o{background:var(--sun)}.dots .x{background:#9fb9bf}.dots .now{outline:2.5px solid var(--foam)}
+.paper{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 14px;display:grid;align-content:center;justify-items:center;gap:18px;position:relative;font-family:"Klee One","UD デジタル 教科書体 N-R","YuKyokasho",serif;font-weight:600;min-height:220px;overflow:hidden}
+.cells{display:flex;justify-content:center;border:3px solid #3c9fae;max-width:100%}
+.cells span{width:min(calc(74vw/var(--n)),32vw,20vh,150px);aspect-ratio:1;display:grid;place-items:center;font-size:min(calc(59vw/var(--n)),25.6vw,16vh,120px);line-height:1;background:linear-gradient(#9fd3db,#9fd3db) 50%/1.5px 100% no-repeat,linear-gradient(#9fd3db,#9fd3db) 50%/100% 1.5px no-repeat}
+.cells span+span{border-left:2px solid #3c9fae}
+.sen{font-size:clamp(20px,5.2vw,28px);line-height:1.5;text-align:center;text-wrap:balance}.sen u{text-decoration:none;color:#b32c1a;border-bottom:3px solid #d93c28}
+.maru{position:absolute;inset:0;margin:auto;width:min(66%,250px);height:auto;pointer-events:none}
+.maru path{fill:none;stroke:#e0301b;stroke-width:7;stroke-linecap:round;stroke-dasharray:330;opacity:.82;animation:maru .35s ease-out}@keyframes maru{from{stroke-dashoffset:330}to{stroke-dashoffset:0}}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans button{background:var(--foam);color:#0b2f37;font-weight:700;font-size:clamp(19px,5.4vw,27px);line-height:1.2;border-radius:16px;min-height:72px;padding:8px 6px;box-shadow:0 5px 0 light-dark(#04505d,#011419)}
+.ans button:not(:disabled):active{transform:translateY(4px);box-shadow:none}
+.ans .ok{background:var(--sun)}.ans .ng{background:#9fb9bf;text-decoration:line-through}.ans .off{opacity:.55}
+.next{display:flex;align-items:center;gap:12px;min-height:60px;margin-top:10px}.next p{flex:1;font-weight:700;font-size:17px}.next .go{width:auto;font-size:19px;padding:10px 24px}
+</style>
+<section id="quiz" hidden>
+ <div class="top"><button id="quit">やめる</button><div class="dots" id="dots"></div><button id="snd"></button></div>
+ <div class="paper" id="paper"></div>
+ <div><div class="ans" id="ans"></div><div class="next" id="next" aria-live="polite"></div></div>
+</section>
+
+<style>
+#res{display:grid;gap:20px;max-width:640px;margin:auto}.score{font-weight:900;font-size:88px;line-height:1}.score small{font-size:28px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--page);color:var(--pageink);border-radius:22px;padding:16px 12px}.pick h2{grid-column:1/-1;text-align:center}
+.pick button{font-weight:700;padding:6px 0;border-radius:16px;line-height:1.3}.pick svg{width:100%;overflow:visible;display:block}.pick button:active{scale:.94}
+.miss{background:var(--paper);color:var(--ink);border-radius:14px;padding:6px 16px;list-style:none;margin:8px 0 0}.miss li{padding:10px 0;border-bottom:1.5px dashed #9fd3db}.miss li:last-child{border:0}
+.miss b{font:600 28px/1.2 "Klee One",serif;margin-right:12px}.miss em{font-style:normal;font-weight:900;color:#b32c1a;font-size:19px}.miss p{font-size:15px}
+#log{display:grid;gap:22px}.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nums b{display:block;font-size:40px;font-weight:900;line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin-top:8px}.grid button{font:600 24px/1 "Klee One",serif;background:var(--deep);border-radius:8px;min-height:46px;padding:0}
+.grid .o{background:var(--sun);color:#2c2100}.grid .x{background:#ffb3a6;color:#5a1308}.gh{margin-top:18px}.gh small{font-size:16px;font-weight:700}.pin{position:sticky;bottom:76px;box-shadow:0 0 0 4px var(--sea),0 0 0 6px var(--sun);max-height:46vh;overflow:auto}.grid .sel{outline:3px solid var(--foam)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+table{width:100%;border-collapse:collapse;margin-top:6px}td{padding:9px 4px;border-bottom:1.5px solid var(--deep)}td:nth-child(2){font-weight:900;font-size:19px;text-align:center}td:last-child{text-align:right}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--deep);display:flex;justify-content:center;gap:8px;padding:8px 16px 12px}nav button{flex:1;max-width:260px;border-radius:14px;font-weight:700;font-size:17px}nav .on{background:var(--foam);color:#05505d}
+#ask{position:fixed;inset:0;background:#021f27cc;display:grid;place-items:center;padding:20px;z-index:9}#ask div{background:var(--paper);color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:14px;width:100%;max-width:360px;text-align:center}
+</style>
+<style>
+#tabs{padding:5px}#tabs button{font-size:19px;font-weight:900;min-height:52px}
+.ear{font-family:inherit;min-height:190px;gap:10px;align-content:center}
+#spk{width:clamp(96px,17vh,132px);aspect-ratio:1;border-radius:50%;background:#087d8f;color:#fff;box-shadow:0 6px 0 #04505d;display:grid;place-items:center}#spk svg{width:62%}#spk:active{transform:translateY(5px);box-shadow:none}
+#spk.on .w1,#spk.on .w2{animation:wv .7s infinite alternate}#spk.on .w2{animation-delay:.2s}@keyframes wv{from{opacity:.25}}
+#spk.call{animation:cl .8s infinite alternate}@keyframes cl{to{scale:1.1}}
+#slow{color:#05505d;font-weight:700;font-size:17px;padding:4px 18px;border-radius:14px;background:#d9f1f5}
+#said{display:grid;justify-items:center;text-align:center;line-height:1.35}#said:empty{display:none}#said b{font-size:clamp(22px,5vw,30px)}#said span{font-size:17px}#said .re{margin-top:8px;color:#b32c1a}
+[lang=en]{font-family:Andika,"Zen Maru Gothic",sans-serif}
+.c1 button{display:grid;justify-items:center;align-content:center;gap:4px;font-size:17px;min-height:116px}.c1 i{font-style:normal;font-size:52px;line-height:1.1;height:58px;display:block}.c1 .big{font-weight:900}.c1 .sw{width:54px;height:54px;border-radius:50%;border:2px solid #7f979d;margin-bottom:4px}
+.c1 .ng{text-decoration:none}.c1 .ng span{text-decoration:line-through}
+.c2,.c3{grid-template-columns:minmax(0,1fr);gap:10px}.c2 button,.c3 [data-i]{font-size:clamp(17px,4.3vw,21px);min-height:56px;text-align:left;padding:8px 16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:10px}
+.sy{color:var(--red);display:grid;place-items:center;min-height:44px}.sy svg{width:34px}.ans .sy{min-height:56px;padding:0}
+.miss .me{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center}.miss .me b{font-size:21px;margin:0;font-family:Andika,sans-serif}.miss .re{color:#b32c1a;font-weight:700}
+.prog{display:grid;gap:4px}.prog .bar{margin-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;margin-top:8px}.chips button{background:var(--deep);border-radius:10px;padding:6px 8px;font-size:14px;line-height:1.3}.chips b{display:block;font-size:18px}.chips .o{background:var(--sun);color:#2c2100}.chips .x{background:#ffb3a6;color:#5a1308}
+.tg{display:inline-block;background:var(--deep);border-radius:8px;padding:1px 8px;margin-right:6px;font-size:13px;font-weight:700}
+@media(max-width:480px){td{font-size:14px}.tg{display:table;margin:0 0 2px}}
+@media(max-height:700px){.ear{min-height:150px}.c1 button{min-height:96px}.c1 i{font-size:42px;height:46px}}
+.ear>*{position:relative;z-index:1}.ear .maru{position:absolute;z-index:0;width:min(84%,340px);opacity:.55}
+/* 英語のときの色（黄色）。漢字は もとの青緑のまま */
+:root[data-sj=e]{color-scheme:light;--sea:#ffd633;--deep:#fff0ae;--foam:#fffdf3;--page:#fffaf0;--pageink:#3a2a00;--slot:#b98a00;--sun:#ff9a3c}
+[data-sj=e] body,[data-sj=e] .go:disabled{color:#3a2a00}
+[data-sj=e] :is(.sub,nav .on,#slow){color:#6b4a00}[data-sj=e] #slow{background:#fff0b3}
+[data-sj=e] .ans button{color:#3a2a00;box-shadow:0 5px 0 #b98500}[data-sj=e] .ans .sy{color:#087d8f}
+[data-sj=e] :is(.dots .x,.ans .ng){background:#cfc4a3}[data-sj=e] .dots .now{outline-color:#3a2a00}
+[data-sj=e] nav{background:#f0b000}[data-sj=e] td{border-color:#d99e00}
+</style>
+<section id="res" hidden></section>
+<section id="log" hidden></section>
+</main>
+<nav id="nav"><button data-v="home">シール帳</button><button data-v="log">きろく</button></nav>
+<div id="ask" hidden><div role="dialog" aria-label="やめるかくにん"><h2>とちゅうでやめる？</h2><p>この10問の点数は、のこりません。</p><button class="go" id="stay">つづける</button><button class="sub" id="leave">やめる</button></div></div>
+
+<script type="text/plain" id="enW">
+#1 くだもの
+apple|🍎|りんご
+banana|🍌|バナナ
+orange|🍊|オレンジ
+grapes|🍇|ぶどう
+peach|🍑|もも
+strawberry|🍓|いちご
+melon|🍈|メロン|lemon
+lemon|🍋|レモン|melon
+pineapple|🍍|パイナップル|apple
+cherry|🍒|さくらんぼ
+kiwi fruit|🥝|キウイ
+watermelon|🍉|すいか|melon
+#1 やさい
+carrot|🥕|にんじん
+tomato|🍅|トマト|potato
+potato|🥔|じゃがいも|tomato
+onion|🧅|たまねぎ
+corn|🌽|とうもろこし
+cucumber|🥒|きゅうり
+eggplant|🍆|なす
+mushroom|🍄|きのこ
+pumpkin|🎃|かぼちゃ
+cabbage|🥬|キャベツ
+broccoli|🥦|ブロッコリー
+#1 動物
+dog|🐶|いぬ
+cat|🐱|ねこ
+rabbit|🐰|うさぎ
+bear|🐻|くま
+lion|🦁|ライオン
+tiger|🐯|とら
+elephant|🐘|ぞう
+monkey|🐵|さる
+panda|🐼|パンダ
+horse|🐴|うま
+pig|🐷|ぶた
+cow|🐮|うし
+sheep|🐑|ひつじ
+goat|🐐|やぎ
+mouse|🐭|ねずみ|mouth
+frog|🐸|かえる
+chicken|🐔|にわとり|kitchen
+koala|🐨|コアラ
+fox|🦊|きつね
+snake|🐍|へび
+giraffe|🦒|きりん
+#1 食べ物・飲み物
+rice|🍚|ごはん
+bread|🍞|パン
+egg|🥚|たまご
+cheese|🧀|チーズ
+pizza|🍕|ピザ
+hamburger|🍔|ハンバーガー
+noodles|🍜|めん
+soup|🍲|スープ
+salad|🥗|サラダ
+sandwich|🥪|サンドイッチ
+ice cream|🍨|アイスクリーム
+cake|🍰|ケーキ
+chocolate|🍫|チョコレート
+cookie|🍪|クッキー
+milk|🥛|牛にゅう
+juice|🧃|ジュース
+tea|🍵|お茶
+#1 色
+red|#e0302a|赤
+blue|#2468d8|青
+yellow|#ffd51f|黄
+green|#2fa24a|緑
+purple|#8a45c8|むらさき
+pink|#ff8fbe|ピンク
+brown|#8a5530|茶色
+black|#1b1b1f|黒
+white|#ffffff|白
+#1 気もち
+happy|😊|うれしい
+sad|😢|かなしい
+angry|😠|おこっている
+sleepy|😪|ねむい
+hungry|🍽️|おなかが すいた|angry
+tired|😩|つかれた
+surprised|😲|おどろいた
+hot|🥵|あつい
+cold|🥶|さむい
+#1 体
+eye|👁️|目
+ear|👂|耳
+nose|👃|鼻
+mouth|👄|口|mouse
+hand|✋|手
+foot|🦶|足（足首から下）
+leg|🦵|あし（ももから下）
+arm|💪|うで
+finger|☝️|指
+tooth|🦷|歯
+#1 家族
+father|👨|お父さん|mother
+mother|👩|お母さん|father,brother
+brother|👦|兄・弟|mother
+sister|👧|姉・妹
+grandfather|👴|おじいさん|grandmother
+grandmother|👵|おばあさん|grandfather
+baby|👶|赤ちゃん
+#1 服・身につける物
+T-shirt|👕|Tシャツ
+pants|👖|ズボン
+dress|👗|ドレス
+shoes|👟|くつ
+socks|🧦|くつした
+cap|🧢|ぼうし（キャップ）
+gloves|🧤|手ぶくろ
+coat|🧥|コート|goat
+glasses|👓|めがね
+umbrella|☂️|かさ
+backpack|🎒|リュック
+#1 家
+chair|🪑|いす
+bed|🛏️|ベッド
+sofa|🛋️|ソファ
+door|🚪|ドア
+window|🪟|まど
+clock|🕰️|時計
+TV|📺|テレビ
+bath|🛁|おふろ
+key|🔑|かぎ
+kitchen|🍳|台所|chicken
+#1 すること
+run|🏃|走る
+swim|🏊|泳ぐ
+walk|🚶|歩く
+sing|🎤|歌う
+dance|💃|おどる
+sleep|😴|ねる
+read|📖|読む
+write|✍️|書く
+eat|🍴|食べる
+drink|🥤|飲む
+listen|🎧|聞く
+climb|🧗|登る
+#1 海の生き物
+fish|🐟|魚
+whale|🐳|くじら
+dolphin|🐬|イルカ
+octopus|🐙|たこ
+squid|🦑|いか
+crab|🦀|かに
+shark|🦈|さめ
+turtle|🐢|かめ
+penguin|🐧|ペンギン
+shrimp|🦐|えび
+#1 天気・しぜん
+sunny|☀️|晴れ
+rainy|☔|雨
+cloudy|☁️|くもり
+snowy|⛄|雪
+rainbow|🌈|にじ
+mountain|⛰️|山
+sea|🌊|海
+river|🏞️|川
+tree|🌳|木
+flower|🌸|花
+moon|🌙|月
+#1 虫
+ant|🐜|あり
+bee|🐝|はち
+butterfly|🦋|ちょう
+ladybug|🐞|てんとう虫
+spider|🕷️|くも
+snail|🐌|かたつむり
+grasshopper|🦗|バッタ
+#1 形
+circle|=●|丸
+triangle|=▲|三角
+square|=■|正方形
+heart|=♥|ハート
+star|=★|星
+diamond|=◆|ダイヤ
+#2 数
+twelve|=12|じゅうに|twenty
+thirteen|=13|じゅうさん|thirty
+fourteen|=14|じゅうよん|forty
+fifteen|=15|じゅうご|fifty
+sixteen|=16|じゅうろく|sixty
+seventeen|=17|じゅうなな|seventy
+eighteen|=18|じゅうはち|eighty
+nineteen|=19|じゅうきゅう|ninety
+twenty|=20|にじゅう|twelve
+thirty|=30|さんじゅう|thirteen
+forty|=40|よんじゅう|fourteen
+fifty|=50|ごじゅう|fifteen
+sixty|=60|ろくじゅう|sixteen
+seventy|=70|ななじゅう|seventeen
+eighty|=80|はちじゅう|eighteen
+ninety|=90|きゅうじゅう|nineteen
+one hundred|=100|ひゃく
+#2 曜日
+Sunday|=日|日曜日|Monday
+Monday|=月|月曜日|Sunday
+Tuesday|=火|火曜日|Thursday
+Wednesday|=水|水曜日
+Thursday|=木|木曜日|Tuesday
+Friday|=金|金曜日
+Saturday|=土|土曜日|Sunday
+#2 月
+January|=1|1月|February
+February|=2|2月|January
+March|=3|3月|May
+April|=4|4月|August
+May|=5|5月|March
+June|=6|6月|July
+July|=7|7月|June
+August|=8|8月|April
+September|=9|9月|December,November
+October|=10|10月|November
+November|=11|11月|December,September
+December|=12|12月|November,September
+#2 スポーツ
+soccer|⚽|サッカー
+baseball|⚾|野球|basketball
+basketball|🏀|バスケットボール|baseball,volleyball
+volleyball|🏐|バレーボール|basketball
+tennis|🎾|テニス|table tennis
+table tennis|🏓|たっきゅう|tennis
+badminton|🏸|バドミントン
+#2 楽器
+piano|🎹|ピアノ
+guitar|🎸|ギター
+violin|🎻|バイオリン
+drum|🥁|たいこ
+trumpet|🎺|トランペット
+#2 乗り物
+car|🚗|車
+bus|🚌|バス
+train|🚆|電車
+bike|🚲|自転車
+plane|✈️|飛行機
+ship|🚢|船
+taxi|🚕|タクシー
+truck|🚚|トラック
+#2 町
+station|🚉|駅
+library|📚|図書館
+hospital|🏥|病院
+school|🏫|学校
+restaurant|🍴|レストラン
+supermarket|🛒|スーパーマーケット
+post office|🏤|ゆうびん局|police station
+police station|👮|けいさつしょ|station,post office
+bank|🏦|銀行
+amusement park|🎡|遊園地
+aquarium|🐠|水族館
+#2 仕事
+teacher|👩‍🏫|先生
+doctor|👩‍⚕️|医者
+singer|👩‍🎤|歌手
+cook|👨‍🍳|コック（料理人）
+firefighter|👨‍🚒|しょうぼうし
+farmer|👨‍🌾|農家の人
+pilot|👨‍✈️|パイロット
+astronaut|👨‍🚀|うちゅう飛行士
+#2 学校で使う物
+pencil|✏️|えんぴつ|pen
+pen|🖊️|ペン|pencil
+book|📕|本|notebook
+notebook|📓|ノート|book
+ruler|📏|じょうぎ
+scissors|✂️|はさみ
+computer|💻|コンピューター
+desk|=机|つくえ
+</script>
+<script type="text/plain" id="enS">
+1|I like dogs.|わたしは 犬が好きです。|わたしは ねこが好きです。|わたしは 犬が好きではありません。|わたしは 犬をかっています。
+1|I don't like carrots.|わたしは にんじんが好きではありません。|わたしは にんじんが好きです。|わたしは トマトが好きではありません。|わたしは トマトが好きです。
+1|I have two cats.|わたしは ねこを2ひき かっています。|わたしは ねこを3びき かっています。|わたしは 犬を2ひき かっています。|わたしは 犬を3びき かっています。
+1|It's sunny today.|今日は 晴れです。|今日は 雪です。|今日は 雨です。|今日は くもりです。
+1|I'm hungry.|わたしは おなかが すいています。|わたしは おこっています。|わたしは つかれています。|わたしは うれしいです。
+1|I can swim.|わたしは 泳げます。|わたしは 泳げません。|わたしは 歌えます。|わたしは 歌えません。
+1|I can't ski.|わたしは スキーが できません。|わたしは スキーが できます。|わたしは スケートが できません。|わたしは スケートが できます。
+1|This is my sister.|こちらは わたしの姉です。|こちらは わたしの兄です。|こちらは わたしの母です。|こちらは わたしの友だちです。
+1|My bag is red.|わたしの かばんは 赤です。|わたしの かばんは 青です。|わたしの ぼうしは 赤です。|わたしの ぼうしは 青です。
+1|I want a new bike.|わたしは 新しい自転車が ほしいです。|わたしは 新しいボールが ほしいです。|わたしは 新しい自転車を 持っています。|わたしは 新しいボールを 持っています。
+1|The cat is on the chair.|ねこは いすの上にいます。|ねこは いすの下にいます。|ねこは 箱の中にいます。|ねこは 箱の上にいます。
+1|The cat is under the bed.|ねこは ベッドの下にいます。|ねこは ベッドの上にいます。|犬は ベッドの下にいます。|犬は ベッドの上にいます。
+1|The ball is in the box.|ボールは 箱の中にあります。|ボールは 箱の上にあります。|ボールは 箱の下にあります。|ボールは 箱のそばにあります。
+1|I see three birds.|鳥が 3羽 見えます。|鳥が 2羽 見えます。|魚が 3びき 見えます。|魚が 2ひき 見えます。
+1|It's a big fish.|それは 大きい魚です。|それは 小さい魚です。|それは 大きい犬です。|それは 小さい犬です。
+1|She is my friend.|彼女は わたしの友だちです。|彼女は わたしの妹です。|彼は わたしの友だちです。|彼は わたしの弟です。
+1|He is my brother.|彼は わたしの兄です。|彼女は わたしの姉です。|彼は わたしの父です。|彼女は わたしの母です。
+1|I play volleyball.|わたしは バレーボールをします。|わたしは バスケットボールをします。|わたしは 野球をします。|わたしは バドミントンをします。
+1|I want to eat ice cream.|わたしは アイスクリームを 食べたいです。|わたしは アイスクリームを 作りたいです。|わたしは ケーキを 食べたいです。|わたしは ケーキを 作りたいです。
+1|Let's play in the park.|公園で 遊びましょう。|公園で 食べましょう。|海で 遊びましょう。|海で 食べましょう。
+1|I have a stomachache.|わたしは おなかが いたいです。|わたしは 頭が いたいです。|わたしは 歯が いたいです。|わたしは おなかが すいています。
+1|Wash your hands.|手を あらって。|手を あげて。|顔を あらって。|手を たたいて。
+1|Open the window, please.|まどを 開けてください。|まどを しめてください。|ドアを 開けてください。|ドアを しめてください。
+1|Look at the rainbow!|にじを 見て！|月を 見て！|雨だよ！|にじを かいて！
+2|I get up at six thirty.|わたしは 6時30分に 起きます。|わたしは 6時13分に 起きます。|わたしは 7時30分に 起きます。|わたしは 6時30分に ねます。
+2|I go to bed at nine.|わたしは 9時に ねます。|わたしは 9時に 起きます。|わたしは 5時に ねます。|わたしは 5時に 起きます。
+2|I have piano lessons on Tuesday.|わたしは 火曜日に ピアノの レッスンがあります。|わたしは 木曜日に ピアノの レッスンがあります。|わたしは 土曜日に ピアノの レッスンがあります。|わたしは 火曜日に ダンスの レッスンがあります。
+2|My birthday is in August.|わたしの たん生日は 8月です。|わたしの たん生日は 4月です。|わたしの たん生日は 10月です。|わたしの たん生日は 6月です。
+2|She can play the guitar.|彼女は ギターを ひけます。|彼女は ピアノを ひけます。|彼女は ギターを ひけません。|彼は ギターを ひけます。
+2|He can't ride a bike.|彼は 自転車に 乗れません。|彼は 自転車に 乗れます。|彼女は 自転車に 乗れません。|彼女は 自転車に 乗れます。
+2|I go to school by bus.|わたしは バスで 学校に行きます。|わたしは 自転車で 学校に行きます。|わたしは 歩いて 学校に行きます。|わたしは バスで 駅に行きます。
+2|I walk to school.|わたしは 歩いて 学校に行きます。|わたしは 走って 学校に行きます。|わたしは バスで 学校に行きます。|わたしは 学校で 働いています。
+2|My father is a doctor.|わたしの父は 医者です。|わたしの母は 医者です。|わたしの父は 先生です。|わたしの母は 先生です。
+2|My mother is cooking now.|母は 今、料理をしています。|母は 今、そうじをしています。|父は 今、料理をしています。|父は 今、そうじをしています。
+2|The boy is reading a book.|男の子が 本を 読んでいます。|女の子が 本を 読んでいます。|男の子が 手紙を 書いています。|女の子が 手紙を 書いています。
+2|The girl is running with a dog.|女の子が 犬と 走っています。|男の子が 犬と 走っています。|女の子が ねこと 遊んでいます。|女の子が 犬と すわっています。
+2|There is a library near my school.|学校の近くに 図書館があります。|学校の近くに 病院があります。|駅の近くに 図書館があります。|駅の近くに 病院があります。
+2|Turn right at the station.|駅を 右に 曲がってください。|駅を 左に 曲がってください。|駅まで まっすぐ 行ってください。|学校を 右に 曲がってください。
+2|Go straight and turn left.|まっすぐ行って、左に 曲がってください。|まっすぐ行って、右に 曲がってください。|左に曲がって、まっすぐ 行ってください。|右に曲がって、まっすぐ 行ってください。
+2|This T-shirt is fifteen dollars.|この Tシャツは 15ドルです。|この Tシャツは 50ドルです。|この ぼうしは 15ドルです。|この ぼうしは 50ドルです。
+2|I study English every day.|わたしは 毎日 英語を 勉強します。|わたしは 毎週 英語を 勉強します。|わたしは 毎日 算数を 勉強します。|わたしは 毎週 算数を 勉強します。
+2|I sometimes help my mother.|わたしは ときどき 母を 手伝います。|わたしは いつも 母を 手伝います。|わたしは ときどき 父を 手伝います。|わたしは いつも 父を 手伝います。
+2|I want to go to Hawaii.|わたしは ハワイに 行きたいです。|わたしは ハワイに 住んでいます。|わたしは 沖縄に 行きたいです。|わたしは 沖縄に 住んでいます。
+2|I went to the zoo yesterday.|わたしは 昨日 動物園に 行きました。|わたしは 明日 動物園に 行きます。|わたしは 昨日 水族館に 行きました。|わたしは 明日 水族館に 行きます。
+2|I ate pizza for lunch.|わたしは 昼に ピザを 食べました。|わたしは 夜に ピザを 食べました。|わたしは 昼に パスタを 食べました。|わたしは 朝に パンを 食べました。
+2|It was fun.|楽しかったです。|かなしかったです。|おいしかったです。|むずかしかったです。
+2|It's cold in January.|1月は 寒いです。|2月は 寒いです。|7月は 暑いです。|6月は 雨が多いです。
+2|Lunch is at twelve twenty.|昼ごはんは 12時20分です。|昼ごはんは 12時12分です。|昼ごはんは 12時30分です。|晩ごはんは 7時20分です。
+2|We don't have school on Sunday.|日曜日は 学校がありません。|月曜日は 学校がありません。|日曜日は 学校があります。|土曜日は 学校があります。
+2|Please be quiet in the library.|図書館では しずかにしてください。|図書館で 本を 読んでください。|病院では しずかにしてください。|図書館で 待っていてください。
+</script>
+<script type="text/plain" id="enT">
+1|How is the weather?|天気は どう？|It's cloudy.|くもりだよ。|I'm fine.|It's Monday.
+1|How are you?|元気？|I'm good, thank you.|元気だよ、ありがとう。|I'm ten years old.|It's good for you.
+1|How old are you?|何さい？|I'm ten.|10さいだよ。|I'm happy.|It's ten o'clock.
+1|What's your name?|名前は 何？|I'm Emma.|エマだよ。|I'm hungry.|It's my bag.
+1|What color do you like?|何色が好き？|I like blue.|青が好き。|I like soccer.|It's a blue car.
+1|What food do you like?|どんな食べ物が好き？|I like pizza.|ピザが好き。|I like rabbits.|I like red.
+1|What animal do you like?|どんな動物が好き？|I like koalas.|コアラが好き。|I like cookies.|I like winter.
+1|Do you like apples?|りんごは好き？|Yes, I do.|うん、好きだよ。|Yes, I am.|Yes, I can.
+1|Can you swim?|泳げる？|No, I can't.|ううん、泳げない。|No, I'm not.|No, thank you.
+1|Are you hungry?|おなか すいてる？|Yes, I am.|うん、すいてるよ。|Yes, I can.|Yes, it is.
+1|Is this your pencil?|これは きみのえんぴつ？|No, it isn't.|ううん、ちがうよ。|No, I can't.|No, she isn't.
+1|Do you have any pets?|ペットを かってる？|Yes, I have a dog.|うん、犬をかってるよ。|Yes, I like cake.|No, it's not a dog.
+1|How many cats do you have?|ねこを 何びき かってる？|I have two.|2ひき かってるよ。|I'm two.|It's two o'clock.
+1|What do you want to eat?|何を食べたい？|I want to eat noodles.|めんを 食べたいな。|I want to go to the sea.|I eat with my family.
+1|What is this?|これは 何？|It's a butterfly.|ちょうだよ。|She's a teacher.|It's sunny.
+1|Who is this?|この人は だれ？|He's my grandfather.|わたしの おじいさんだよ。|It's my umbrella.|I'm in the kitchen.
+1|Where is my cap?|わたしの ぼうしは どこ？|It's on the sofa.|ソファの上だよ。|It's green.|It's Friday.
+1|Where are you?|どこにいるの？|I'm in my room.|自分の部屋にいるよ。|I'm sleepy.|I'm nine.
+1|Thank you!|ありがとう！|You're welcome.|どういたしまして。|Here you are.|I'm sorry.
+1|Here you are.|はい、どうぞ。|Thank you.|ありがとう。|Good night.|See you.
+1|Nice to meet you.|はじめまして。|Nice to meet you, too.|こちらこそ、はじめまして。|See you tomorrow.|You're welcome.
+1|Good night, Mom.|お母さん、おやすみ。|Good night. Sleep well.|おやすみ。よくねてね。|Good morning. Get up.|Good job. Well done.
+1|Let's play soccer!|サッカーをしよう！|Sounds good!|いいね！|It's a ball.|You're welcome.
+1|What time is it?|何時？|It's seven thirty.|7時30分だよ。|It's Sunday.|It's thirty dollars.
+2|What day is it today?|今日は 何曜日？|It's Wednesday.|水曜日だよ。|It's March third.|It's rainy.
+2|When is your birthday?|たん生日は いつ？|It's May fifth.|5月5日だよ。|It's Tuesday.|It's five thirty.
+2|What time do you get up?|何時に起きる？|I get up at six.|6時に起きるよ。|I go to bed at ten.|I'm six years old.
+2|How do you go to school?|学校へは どうやって行く？|I go by bike.|自転車で行くよ。|I go at eight.|I like school.
+2|What subject do you like?|何の教科が好き？|I like math.|算数が好き。|I like tennis.|I like summer.
+2|What sport do you play?|どんなスポーツをする？|I play badminton.|バドミントンをするよ。|I play the violin.|I watch TV.
+2|Do you play the piano?|ピアノを ひく？|Yes, every day.|うん、毎日ね。|Yes, he does.|Yes, it's a park.
+2|Does your brother like baseball?|お兄さんは 野球が好き？|Yes, he does.|うん、好きだよ。|Yes, I do.|Yes, she does.
+2|Can she speak English?|彼女は 英語を話せる？|Yes, she can.|うん、話せるよ。|Yes, she is.|Yes, he can.
+2|How much is this?|これは いくら？|It's five dollars.|5ドルです。|It's five o'clock.|It's very big.
+2|May I help you?|いらっしゃいませ。何か おさがしですか？|Yes. I want a T-shirt.|はい、Tシャツが ほしいです。|Yes, I can help you.|No, you may not.
+2|What would you like?|何に なさいますか？|I'd like a hamburger, please.|ハンバーガーを ください。|I like hamburgers a lot.|I don't like you.
+2|Would you like some juice?|ジュースは いかが？|Yes, please.|はい、おねがいします。|Yes, I am.|No, it isn't juice.
+2|Where is the library?|図書館は どこですか？|It's next to the bank.|銀行の となりです。|It's a good book.|It's ten minutes.
+2|Where do you live?|どこに 住んでいる？|I live on an island.|島に 住んでいるよ。|I like the sea.|I go by ship.
+2|Where are you from?|出身は どこ？|I'm from Japan.|日本だよ。|I'm in the car.|I speak English.
+2|What do you do on Sundays?|日曜日は 何をする？|I play with my friends.|友だちと遊ぶよ。|It's a holiday.|I'm Sunday's friend.
+2|What are you doing?|何を しているの？|I'm doing my homework.|宿題を しているよ。|I'm a student.|I'm very good.
+2|What is your father doing?|お父さんは 何をしているの？|He's washing the car.|車を あらっているよ。|He's a doctor.|He's very tall.
+2|What does your mother do?|お母さんの 仕事は 何？|She's a nurse.|かんごしだよ。|She's in the garden.|She's reading a book.
+2|Who is that girl?|あの女の子は だれ？|She's my classmate.|わたしの クラスメートだよ。|She's dancing.|He's my cousin.
+2|Whose umbrella is this?|これは だれのかさ？|It's mine.|わたしのだよ。|It's raining.|It's me.
+2|Which do you want, tea or milk?|お茶と牛にゅう、どっちがいい？|Milk, please.|牛にゅうを おねがい。|Yes, please.|Tea is hot.
+2|What do you want to be?|しょう来、何になりたい？|I want to be a singer.|歌手に なりたい。|I want a new song.|I want to sing now.
+2|Where do you want to go?|どこに 行きたい？|I want to go to Australia.|オーストラリアに 行きたい。|I want to eat steak.|I go to school.
+2|How was your weekend?|週末は どうだった？|It was great.|とても よかったよ。|It's Saturday.|I'm great, thanks.
+2|Did you enjoy the party?|パーティーは 楽しかった？|Yes, I did.|うん、楽しかったよ。|Yes, I do.|Yes, it's my party.
+2|How long is the movie?|その映画は どのくらいの長さ？|Two hours.|2時間だよ。|At two o'clock.|Two tickets.
+2|I'm sorry I'm late.|おくれて ごめんなさい。|That's OK.|だいじょうぶだよ。|You're welcome.|It's late at night.
+2|I have a cold.|かぜを ひいちゃった。|That's too bad. Take care.|それは たいへん。お大事に。|That's great. Good job.|Yes, it's cold today.
+2|Happy birthday! This is for you.|たん生日おめでとう！これ、プレゼント。|Wow, thank you!|わあ、ありがとう！|You're welcome.|My birthday is in June.
+2|Let's meet at the station.|駅で 会おう。|OK. What time?|いいよ。何時に？|OK. How much?|OK. How old?
+2|Don't run in the classroom.|教室で 走ってはいけません。|I'm sorry.|ごめんなさい。|Yes, I can.|I like running.
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),N=10,KEY='kanji-gas-v1';
+// スプレッドシートの「設定」から読む。ここは読めるまでの仮の値
+let PASS=9,DAYMAX=10,EVERY=5,PLAYMAX=4,MIN1=3,MIN2=7;
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// 問題はスプレッドシートの「問題」から読む： [学年, 漢字, 文〔ことば〕, 正しい読み, まちがい3つ]
+let Q=[],byId=new Map(),GR=[],KJ={0:[]};
+const esc=t=>String(t).replace(/[<>&"'`]/g,'');
+const setQ=rows=>{const seen=new Set(),l=[];for(const row of rows||[]){const [g,k,s,a,...d]=row.map(esc),w=s.match(/〔(.+?)〕/)?.[1];if(!w||d.length<3)continue;const id=k+':'+w,x={id,g:+g,k,w,s,a,d:d.slice(0,3)};if(!seen.has(id)){seen.add(id);l.push(x)}}
+  Q=l;byId=new Map([...Q,...EQ].map(q=>[q.id,q]));GR=[...new Set(Q.map(q=>q.g))].sort((a,b)=>a-b);KJ={};for(const g of[0,...GR])KJ[g]=[...new Set(Q.filter(q=>!g||q.g===g).map(q=>q.k))];
+  if(gr&&!GR.includes(gr))gr=GR.includes(4)?4:GR[0]||0;if(GR.length<2)gr=GR[0]||0;
+  $('seg').innerHTML=GR.map(g=>`<button data-g="${g}">${g}年生</button>`).join('')+'<button data-g="0">まぜる</button>'};
+// えらんでいる学年：0＝まぜる
+let gr=4;try{const v=localStorage.getItem(KEY+'-grade');if(v!==null&&/^\d$/.test(v))gr=+v}catch{}
+const inG=q=>!gr||q.g===gr,kjs=g=>KJ[g]||[];
+const sen=q=>q.s.replace(/〔(.+?)〕/,'<u>$1</u>');
+
+// ---- 英語リスニング ----
+// c：1＝単語、2＝短い文、3＝質問　v：1＝ふくしゅう、2＝次のレベル　t：読み上げる英語　a：正解　j：日本語
+const CO=['まぜる','単語','短い文','質問'],camel=s=>s.replace(/[’']/g,'').replace(/[^A-Za-z0-9]+(.)?/g,(_,c)=>(c||'').toUpperCase()).slice(0,17);
+const EQ=[],WM=new Map();{let cat='',v=1;
+  for(const l of $('enW').textContent.trim().split('\n')){if(l[0]==='#'){v=+l[1];cat=l.slice(3);continue}const [t,e,j,sim]=l.split('|'),q={id:'英:'+t,en:1,c:1,v,cat,t,e,j,a:t,sim:sim?sim.split(','):[]};EQ.push(q);WM.set(t,q)}
+  for(const l of $('enS').textContent.trim().split('\n')){const [v,t,j,...d]=l.split('|');EQ.push({id:'英文:'+camel(t),en:1,c:2,v:+v,t,j,a:j,d})}
+  for(const l of $('enT').textContent.trim().split('\n')){const [v,t,j,a,aj,...d]=l.split('|');EQ.push({id:'英問:'+camel(t),en:1,c:3,v:+v,t,j,a,aj,d})}}
+let sj='k',ec=0;try{const v=localStorage.getItem(KEY+'-ec');if(/^[0-3]$/.test(v))ec=+v}catch{}
+const theme=()=>{document.documentElement.dataset.sj=sj;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=isE()?'#ffd633':'#087d8f'}; // 背景の色：英語は黄色
+const isE=()=>sj==='e',NM={k:'漢字',e:'英語'},sjOf=r=>[...r.ok,...r.ng].some(i=>/^英/.test(i))?'e':'k',inC=q=>!ec||q.c===ec,pool=()=>isE()?EQ.filter(inC):Q.filter(inG);
+// 単語の選択肢：聞きまちがえやすい語を先に、のこりは同じ仲間から
+const opts=q=>{if(q.c>1)return shuf([q.a,...q.d]);const o=[q.t,...shuf(q.sim).slice(0,2)];for(const x of shuf(EQ.filter(x=>x.c===1&&x.cat===q.cat)))if(o.length<4&&!o.includes(x.t))o.push(x.t);return shuf(o)};
+const pic=q=>q.e[0]==='#'?`<i class="sw" style="background:${q.e}"></i>`:q.e[0]==='='?`<i class="big">${q.e.slice(1)}</i>`:`<i>${q.e}</i>`;
+// 音声：ページのいちばん下に入っている（文字にした MP3）。使うときに1つずつ取り出す
+let AU=null;const au=new Audio(),urls=new Map();au.preload='auto';au.preservesPitch=au.webkitPreservesPitch=true;
+const parA=t=>new Map(t.trim().split('\n').map(l=>{const i=l.indexOf('\t');return[l.slice(0,i),l.slice(i+1)]}));
+const loadA=async()=>{for(let n=0;!AU&&n<20;n++){try{const r=await fetch('en-audio.txt');if(!r.ok)throw 0;AU=parA(await r.text());refresh()}catch{await new Promise(k=>setTimeout(k,3000))}}}; // GitHubの画面では、音声は別のファイルから
+const enReady=()=>!!AU||(document.readyState!=='loading'&&!!$('enA')&&!!(AU=parA($('enA').textContent)));
+// 問題が出てから読み上げるまでの間（ミリ秒）
+const LEAD=500;let lead=0;
+// iPad・iPhone用：ボタンを押した瞬間に無音を鳴らし、少しあとからでも音が出せるようにする
+const prime=()=>{try{const n=800,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  au.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));au.play()?.catch(()=>{})}catch{}};
+const say=(t,slow)=>{clearTimeout(lead);if(!enReady()||!AU.has(t))return;let u=urls.get(t);if(!u){u=URL.createObjectURL(new Blob([Uint8Array.from(atob(AU.get(t)),c=>c.charCodeAt(0))],{type:'audio/mpeg'}));urls.set(t,u)}
+  try{au.pause();au.src=u;au.defaultPlaybackRate=au.playbackRate=slow?.7:1;const p=au.play();p?.then(()=>$('spk')?.classList.remove('call'),x=>{if(x?.name!=='AbortError')$('spk')?.classList.add('call')})}catch{}};
+const hush=()=>{clearTimeout(lead);try{au.pause()}catch{}};
+for(const n of['playing','ended','pause'])au.addEventListener(n,()=>$('spk')?.classList.toggle('on',n==='playing'));
+const SPK='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24h11l15-13v42L21 40H10z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path class="w1" d="M44 24q6 8 0 16"/><path class="w2" d="M51 16q13 16 0 32"/></g></svg>';
+const sayB=(t,c='')=>`<button class="sy ${c}" data-say="${t}" aria-label="聞く">${SPK}</button>`;
+const drawE=(q,x)=>{$('paper').className='paper ear';$('ans').className='ans c'+q.c;
+  $('paper').innerHTML=`<button id="spk" aria-label="もう一回 聞く">${SPK}</button><button id="slow">ゆっくり 聞く</button><div id="said"></div>`;
+  $('ans').innerHTML=x.o.map((o,i)=>q.c===1?`<button data-i="${i}">${pic(WM.get(o))}<span>${WM.get(o).j}</span></button>`:q.c===2?`<button data-i="${i}">${o}</button>`:`<div class="row"><button data-i="${i}" lang="en">${o}</button>${sayB(o)}</div>`).join('');
+  $('next').innerHTML=`<p>${quiz.i+1}問目　${['','聞こえたのは どれ？','どういう 意味？','どう 答える？'][q.c]}</p>`};
+const saidE=q=>{$('said').innerHTML=`<b lang="en">${q.t}</b><span>${q.j}</span>${q.c===3?`<b lang="en" class="re">${q.a}</b><span>${q.aj}</span>`:''}`};
+const missE=q=>`<li class="me">${sayB(q.t)}<div><b lang="en">${q.t}</b><p>${q.j}</p>${q.c===3?`<p lang="en" class="re">${q.a}</p><p>${q.aj}</p>`:''}</div></li>`;
+const logE=s=>{const st=q=>{const l=s.last.get(q.id);return l?l.ok?'o':'x':''},cats=[...new Set(EQ.filter(q=>q.c===1).map(q=>q.cat))];
+  return `<div class="prog">${[1,2,3].map(c=>{const l=EQ.filter(q=>q.c===c),n=l.filter(q=>st(q)==='o').length;return`<p>${CO[c]} <b>${n}</b>／${l.length}</p><div class="bar"><i style="width:${n/l.length*100}%"></i></div>`}).join('')}</div>
+  <div><p class="key"><span><i style="background:var(--sun)"></i>聞けた</span><span><i style="background:#ffb3a6"></i>まちがえた</span><span><i style="background:var(--deep)"></i>まだ</span><span>おすと 音が出ます</span></p>
+  ${cats.map(c=>`<h2 class="gh">${c}</h2><div class="chips">${EQ.filter(q=>q.cat===c).map(q=>`<button data-say="${q.t}" class="${st(q)}"><b lang="en">${q.t}</b>${q.j}</button>`).join('')}</div>`).join('')}
+  ${[2,3].map(c=>{const l=EQ.filter(q=>q.c===c&&st(q)).sort((a,b)=>(st(a)==='o')-(st(b)==='o'));return l.length?`<h2 class="gh">${CO[c]}</h2><ul class="miss">${l.map(missE).join('')}</ul>`:''}).join('')}</div>`};
+
+// ---- シールの絵 ----
+const face=(x,y,g=9,c='#ff9d8f')=>`<circle cx="${x-g}" cy="${y}" r="3.2" fill="#1d2b33"/><circle cx="${x+g}" cy="${y}" r="3.2" fill="#1d2b33"/><circle cx="${x-g+1}" cy="${y-1.2}" r="1" fill="#fff"/><circle cx="${x+g+1}" cy="${y-1.2}" r="1" fill="#fff"/><ellipse cx="${x-g-4}" cy="${y+6}" rx="3.6" ry="2.3" fill="${c}"/><ellipse cx="${x+g+4}" cy="${y+6}" rx="3.6" ry="2.3" fill="${c}"/><path d="M${x-3.5} ${y+4}q3.5 4.5 7 0" fill="none" stroke="#1d2b33" stroke-width="2" stroke-linecap="round"/>`;
+const e=(x,y,a,b,f,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`;
+const p=(d,f)=>`<path d="${d}" fill="${f}"/>`,ln=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const eyes=(x,y,g,c='#ff9d8f')=>face(x,y,g,c).replace(/<path.*$/,''),muzzle=(x,y)=>e(x,y,4.6,3.3,'#2a1d1a')+ln(`M${x} ${y+3}v3m-6 0q3 4.5 6 0 3 4.5 6 0`,'#2a1d1a',2),nose=(x,y,g,c)=>eyes(x,y,g,c)+muzzle(x,y+9);
+const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join(''),rot=(a,s)=>`<g transform="rotate(${a} 50 50)">${s}</g>`;
+const ST={
+kame:['ウミガメ',e(20,46,17,8,'#7fcf6e',35)+e(80,46,17,8,'#7fcf6e',-35)+e(28,82,10,7,'#7fcf6e',-40)+e(72,82,10,7,'#7fcf6e',40)+e(50,62,29,27,'#2c8d63')+p('M50 45l13 9v14l-13 9-13-9V54z','#54b987')+ln('M50 45V36M63 54l12-6M63 68l11 7M50 77v11M37 68l-11 7M37 54l-12-6','#54b987',3)+e(50,25,19,17,'#8fdb7d')+face(50,24,8)],
+kumano:['クマノミ',p('M76 50l19-18q-4 18 0 36z','#ff7a1f')+p('M38 27q14-18 28 0zM40 73q10 14 22 0z','#f2600c')+e(48,50,35,26,'#ff8a2b')+p('M37 25q9 25 0 50 5 1 10 1 8-26 0-52-5 0-10 1zM66 28q6 22 0 44l7-5q5-17 0-34z','#fff')+`<circle cx="26" cy="45" r="4" fill="#1d2b33"/><circle cx="27" cy="43.5" r="1.3" fill="#fff"/>`+ln('M17 56q5 4 9 1','#1d2b33',2)+e(31,56,4,2.5,'#ffb8a0')],
+kujira:['クジラ',ln('M44 26q-2-13-12-13M44 26q2-13 12-13','#7fd8f0',5)+p('M72 56q12-6 8-24 8 2 10 8 4-7 10-6 0 26-20 34z','#2f6fc4')+p('M8 58q0-30 36-30 34 0 42 26-4 30-42 30-36 0-36-26z','#3d86dd')+p('M10 66q30 12 62 4-10 14-30 14-26 0-32-18z','#e6f4ff')+face(32,56,11)],
+iruka:['イルカ',p('M50 30q4-16 18-18-4 12 2 22z','#3f97c9')+p('M12 62q-8 0-8 5 14 7 26 2 6 12 22 6 26-4 30-24l14-4q-6-8-12-6 0-8-8-12-4 8 0 14-14-14-34-14-24 0-30 33z','#5bb5e6')+p('M14 66q16 6 30 0 16-6 28-14-6 24-40 24-12-2-18-10z','#e8f8ff')+`<circle cx="32" cy="50" r="3.4" fill="#1d2b33"/><circle cx="33" cy="48.8" r="1.1" fill="#fff"/>`+e(38,58,4,2.4,'#ff9d8f')],
+tako:['タコ',ln('M30 66q-4 18-18 12M40 70q-2 18-12 20M50 70v21M60 70q2 18 12 20M70 66q4 18 18 12','#e2483d',10)+e(50,42,31,31,'#f0625a')+e(38,24,8,5,'#ff958c',-30)+face(50,46,11,'#ffc0b0')],
+kani:['カニ',ln('M26 66l-14 8M28 74l-10 12M74 66l14 8M72 74l10 12M28 50L16 38M72 50l12-12','#d8402c',6)+p('M4 30q0-16 14-18l-2 12 12-6q2 18-12 18-10 0-12-6zM96 30q0-16-14-18l2 12-12-6q-2 18 12 18 10 0 12-6z','#f0573d')+e(50,60,31,23,'#f0573d')+e(50,50,20,7,'#ff8468')+face(50,60,11,'#ffc0b0')],
+pen:['ペンギン',e(38,91,10,5,'#ffae2b')+e(62,91,10,5,'#ffae2b')+e(19,58,7,18,'#22344f',20)+e(81,58,7,18,'#22344f',-20)+e(50,52,31,39,'#2d4568')+p('M50 32q8-10 17-4 8 7 3 20 6 38-20 38T30 48q-5-13 3-20 9-6 17 4z','#fff')+`<circle cx="40" cy="42" r="3.2" fill="#1d2b33"/><circle cx="60" cy="42" r="3.2" fill="#1d2b33"/>`+p('M43 48h14l-7 8z','#ffae2b')+e(35,50,4,2.5,'#ff9d8f')+e(65,50,4,2.5,'#ff9d8f')],
+hitode:['ヒトデ',ln('M50 54V20M50 54L18 44M50 54l32-10M50 54L30 84M50 54l20 30','#ff8f4a',25)+e(50,55,20,20,'#ff8f4a')+['50,18','17,43','83,43','29,86','71,86'].map(s=>`<circle cx="${s.split(',')[0]}" cy="${s.split(',')[1]}" r="3.4" fill="#ffd2a6"/>`).join('')+face(50,52,9)],
+kurage:['クラゲ',ln('M30 56q-6 10 0 18t-2 16M43 58q-5 10 0 18t0 16M57 58q5 10 0 18t0 16M70 56q6 10 0 18t2 16','#c79bf0',5)+p('M16 54q0-40 34-40t34 40q-6 8-11 0-6 8-12 0-5 8-11 0-6 8-11 0-6 8-12 0-5 8-11 0z','#b684ea')+e(36,28,9,5,'#dcc0fa',-30)+face(50,42,10,'#ff9dc4')],
+manta:['マンタ',ln('M50 74q2 12-4 22','#27395e',4)+p('M50 18q8 0 12 8 22 4 36 28-18-4-26 6-8 16-22 18-14-2-22-18-8-10-26-6 14-24 36-28 4-8 12-8z','#3a5286')+ln('M40 20q-2-8-6-10M60 20q2-8 6-10','#3a5286',7)+p('M50 44q12 0 16 8-4 20-16 22-12-2-16-22 4-8 16-8z','#dfe9ff')+face(50,34,10)],
+ika:['イカ',ln('M34 66q-6 14-14 14M42 70q-2 14-8 22M50 70v24M58 70q2 14 8 22M66 66q6 14 14 14','#f7a6b4',7)+p('M50 4l28 27-14 3H36l-14-3z','#f58a9d')+p('M50 8q21 18 21 44 0 20-21 20T29 52Q29 26 50 8z','#ffc2cc')+e(43,28,3,3,'#f58a9d')+e(56,24,3,3,'#f58a9d')+face(50,52,10,'#ff7f95')],
+kai:['にじ色の貝',p('M50 86L12 48Q8 28 24 24 32 10 50 12 68 10 76 24 92 28 88 48z','#ffb0c8')+p('M50 86L34 18q8-6 16-6zM50 86L88 48q3-12-4-19zM50 86L68 15q-9-4-18-3z','#a5dff0')+ln('M50 84L24 26M50 84L36 17M50 84L64 17M50 84L76 26','#fff',2.5)+p('M36 84h28l-5 9H41z','#ff8fb0')+face(50,50,10,'#ff7f95')],
+usagi:['黒ウサギ',e(36,20,8,14,'#4b3a35',-12)+e(64,20,8,14,'#4b3a35',12)+e(36,21,4,9,'#c98f80',-12)+e(64,21,4,9,'#c98f80',12)+e(50,76,27,19,'#4b3a35')+e(50,48,29,24,'#5d4942')+e(50,56,13,9,'#8a7168')+face(50,48,13,'#e58c7c')+e(50,51,3,2,'#2a1d1a')+e(38,90,8,5,'#5d4942')+e(62,90,8,5,'#5d4942')],
+tori:['青い鳥',p('M74 60l24 2-6 10 4 10-26-8z','#1f3f9e')+ln('M42 82v11M54 82v11','#e09a2b',4)+e(50,60,32,25,'#a5452e')+e(36,38,24,22,'#2850c0')+p('M46 52q26-8 34 12-18 16-34 0z','#1f3f9e')+p('M14 38L1 44l14 5z','#fff1c9')+`<circle cx="30" cy="36" r="3.6" fill="#1d2b33"/><circle cx="31" cy="34.6" r="1.2" fill="#fff"/>`+e(35,45,4,2.5,'#ff9d8f')],
+kaeru:['カエル',e(24,84,14,7,'#4fa83c')+e(76,84,14,7,'#4fa83c')+e(50,70,27,20,'#63bf4b')+e(50,76,17,12,'#e5f7c8')+e(50,44,33,23,'#74d05a')+e(30,24,11,11,'#74d05a')+e(70,24,11,11,'#74d05a')+e(30,24,7,7,'#fff')+e(70,24,7,7,'#fff')+e(31,25,4,4,'#1d2b33')+e(69,25,4,4,'#1d2b33')+ln('M34 46q16 14 32 0','#1d2b33',2.6)+e(27,46,5,3,'#ff9d8f')+e(73,46,5,3,'#ff9d8f')],
+neko:['ネコ',p('M18 48L20 12l24 16zM82 48L80 12 56 28z','#f2a541')+p('M24 34l1-14 11 8zM76 34l-1-14-11 8z','#ffd0c4')+e(50,54,36,32,'#f7b657')+p('M43 23h14l-7 16zM16 48l14 4-14 5zM84 48l-14 4 14 5z','#d9822b')+e(50,66,15,10,'#fff3dc')+face(50,54,14)+ln('M14 66l14-2M15 75l13-5M86 66l-14-2M85 75l-13-5','#8a5a20',2)+p('M47 60h6l-3 3z','#e0605a')],
+kuma:['シロクマ',e(24,26,12,12,'#d5e6ee')+e(76,26,12,12,'#d5e6ee')+e(24,27,6,6,'#9fc3d2')+e(76,27,6,6,'#9fc3d2')+e(50,52,37,34,'#eaf5fa')+e(50,63,15,11,'#cfe2ea')+face(50,50,15)+e(50,56,5,3.4,'#1d2b33')],
+hana:['南国の花',ring(5,a=>rot(a,e(50,25,17,21,'#ff4f6d')+ln('M50 40V20','#d92c50',2.5)))+e(50,50,11,11,'#c21f45')+ln('M50 50L70 28','#ffe070',5)+[[70,28],[75,31],[67,23],[74,24]].map(c=>e(c[0],c[1],3.2,3.2,'#ffc21f')).join('')],
+pine:['パイン',p('M50 36Q30 26 26 8q14 4 18 12Q44 8 50 2q6 6 6 18 4-8 18-12-4 18-24 28z','#3fa650')+e(50,64,27,32,'#ffc531')+ln('M28 50l38 40M25 66l24 28M40 36l36 38M72 50L34 90M75 66L51 94M60 36L24 74','#e59a14',2.2)+e(50,66,18,11,'#ffd65e')+face(50,64,10)],
+suika:['スイカ',p('M6 40h88q-4 46-44 46T6 40z','#2f9a4b')+p('M12 40h76q-4 39-38 39T12 40z','#eafbd8')+p('M17 40h66q-4 33-33 33T17 40z','#ff5a5f')+[[26,47],[74,47],[33,60],[67,60],[50,68]].map(c=>e(c[0],c[1],2,3.2,'#3a1a1a')).join('')+face(50,50,9,'#ffb0a0')],
+koori:['かき氷',p('M20 56h60l-9 30q-21 8-42 0z','#4aa8e8')+p('M23 66h54l-3 9H26z','#fff')+p('M16 56q2-14 14-18 4-26 20-28 16 2 20 28 12 4 14 18z','#f4fbff')+p('M28 40q4-28 22-30 18 2 22 30-5 9-11 0-5 10-11 0-6 10-11 0-6 9-11 0z','#ff5f8a')+e(50,10,7,7,'#e02a3c')+ln('M80 42L92 14','#ffc531',5)+face(50,34,8,'#ffc0d0')],
+niji:['にじ',ln('M14 72a36 36 0 0 1 72 0','#ff5a5f',9)+ln('M22 72a28 28 0 0 1 56 0','#ffc531',9)+ln('M30 72a20 20 0 0 1 40 0','#4cc46a',9)+ln('M38 72a12 12 0 0 1 24 0','#4aa8e8',9)+[20,80].map(x=>e(x-9,76,10,9,'#e3f4fb')+e(x+9,76,10,9,'#e3f4fb')+e(x,71,12,12,'#f4fbff')).join('')+face(20,74,5)+face(80,74,5)],
+taiyo:['太陽',ring(10,a=>rot(a,p('M42 22L50 3l8 19z','#ff9a1f')))+e(50,50,31,31,'#ffc92e')+e(40,34,10,5,'#ffe48a',-30)+face(50,49,11)],
+tsuki:['月と星',p('M62 8Q26 12 24 50t38 42Q16 100 9 50 14 4 62 8z','#ffd23f')+p('M62 8Q38 22 38 50t24 42Q24 92 22 50 26 10 62 8z','#ffdf70')+p('M72 28l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2z','#ffb52e')+`<circle cx="68" cy="47" r="2.4" fill="#1d2b33"/><circle cx="77" cy="47" r="2.4" fill="#1d2b33"/>`+ln('M70 52q2.5 3 5 0','#1d2b33',1.8)],
+/* どうぶつ */
+inu:['いぬ',e(19,48,11,23,'#9a5b2c',12)+e(81,48,11,23,'#9a5b2c',-12)+e(50,52,33,32,'#e9b877')+e(66,46,12,13,'#c98446')+e(50,65,17,13,'#fff3df')+nose(50,50,14)],
+panda:['パンダ',e(21,24,12,12,'#2b2b33')+e(79,24,12,12,'#2b2b33')+e(50,53,38,34,'#f6f7fb')+e(34,51,9,11,'#2b2b33',25)+e(66,51,9,11,'#2b2b33',-25)+e(36,50,4,4,'#fff')+e(64,50,4,4,'#fff')+e(36.5,50.5,2.3,2.3,'#1d2b33')+e(63.5,50.5,2.3,2.3,'#1d2b33')+e(22,65,5,3,'#ffb0b0')+e(78,65,5,3,'#ffb0b0')+muzzle(50,60)],
+zou:['ゾウ',e(17,46,17,23,'#7f9cc4')+e(83,46,17,23,'#7f9cc4')+e(18,47,10,15,'#f3c0cb')+e(82,47,10,15,'#f3c0cb')+e(50,44,29,28,'#9db8dc')+ln('M50 54q-3 24 4 32 8 7 15-1','#9db8dc',14)+ln('M44 66q5 2 11 0M45 75q5 2 11-1','#7f9cc4',2)+eyes(50,42,14)],
+kirin:['キリン',p('M36 98V58h28v40z','#ffd45c')+e(44,82,6,7,'#c98446')+e(58,92,6,6,'#c98446')+ln('M41 24V10M59 24V10','#c98446',4)+e(41,9,4.5,4.5,'#8a5a2b')+e(59,9,4.5,4.5,'#8a5a2b')+e(21,34,11,6,'#ffd45c',25)+e(79,34,11,6,'#ffd45c',-25)+e(50,42,25,24,'#ffd45c')+e(50,57,19,13,'#fff0c2')+e(38,26,5,4,'#c98446')+e(63,27,5,4,'#c98446')+eyes(50,40,12)+e(45,54,1.6,2.2,'#8a5a2b')+e(55,54,1.6,2.2,'#8a5a2b')+ln('M44 61q6 4 12 0','#1d2b33',2)],
+lion:['ライオン',ring(12,a=>rot(a,e(50,15,11,12,'#d9772b')))+e(50,50,35,35,'#d9772b')+e(29,31,8,8,'#ffc861')+e(71,31,8,8,'#ffc861')+e(50,52,27,26,'#ffc861')+e(50,61,14,10,'#fff0c9')+nose(50,48,12)],
+risu:['リス',p('M62 90q38-4 34-42-3-28-26-26 16 12 6 30-6 12-20 16z','#a85a28')+e(46,78,20,18,'#c97a3e')+e(25,23,7,12,'#c97a3e',-14)+e(59,23,7,12,'#c97a3e',14)+e(42,46,28,25,'#d98b4b')+e(42,55,15,10,'#fff0da')+nose(42,45,12)+e(44,81,8,9,'#8a5a2b')+p('M34 78q10-12 20 0z','#5e3b1c')+e(33,80,5,4,'#d98b4b')+e(55,80,5,4,'#d98b4b')],
+hiyoko:['ひよこ',ln('M40 86v9M60 86v9','#ff8f2b',5)+ln('M50 26q-4-9-10-10M50 26q2-10 9-12','#f7c62e',5)+e(50,56,35,33,'#ffdf4f')+e(16,60,7,14,'#f7c62e',18)+e(84,60,7,14,'#f7c62e',-18)+eyes(50,48,14)+p('M42 53h16l-8 10z','#ff8f2b')],
+fukuro:['フクロウ',p('M19 38L17 8l24 14zM81 38L83 8 59 22z','#6f4a2c')+e(50,54,34,39,'#8a5f3c')+e(50,76,21,17,'#e8caa0')+ln('M40 72l4 4 4-4M52 72l4 4 4-4M46 82l4 4 4-4','#a9784c',2.4)+e(35,42,16,16,'#f6e3c3')+e(65,42,16,16,'#f6e3c3')+e(35,42,9,9,'#ffc531')+e(65,42,9,9,'#ffc531')+e(35,42,5,5,'#1d2b33')+e(65,42,5,5,'#1d2b33')+e(37,40,1.7,1.7,'#fff')+e(67,40,1.7,1.7,'#fff')+p('M44 49h12l-6 11z','#ff9a2b')],
+koala:['コアラ',e(17,34,17,17,'#8c9bab')+e(83,34,17,17,'#8c9bab')+e(18,35,10,10,'#f3c9d2')+e(82,35,10,10,'#f3c9d2')+e(50,55,33,31,'#a9b7c6')+eyes(50,48,17)+e(50,56,7,10,'#2b2b33')+e(48,51,2,2.6,'#6b7280')+ln('M45 72q5 4 10 0','#1d2b33',2)],
+buta:['ブタ',p('M20 38L18 12l24 12zM80 38L82 12 58 24z','#f58fab')+e(50,54,37,33,'#ffb3c6')+eyes(50,46,17,'#ff8aa5')+e(50,59,13,9,'#f58fab')+e(45,59,2.2,3.2,'#b3496a')+e(55,59,2.2,3.2,'#b3496a')+ln('M44 73q6 5 12 0','#1d2b33',2)],
+hari:['ハリネズミ',ring(16,a=>rot(a,p('M42 22L50 4l8 18z','#7a5236')))+e(50,50,34,34,'#8f6243')+e(27,42,7,7,'#f0c99b')+e(73,42,7,7,'#f0c99b')+e(50,60,27,21,'#f8dfba')+nose(50,55,12)],
+hitsuji:['ヒツジ',ring(9,a=>rot(a,e(50,21,15,14,'#efeaf6')))+e(50,50,32,32,'#efeaf6')+e(20,52,11,6,'#d9b49a',-20)+e(80,52,11,6,'#d9b49a',20)+e(50,56,22,21,'#edcfb6')+e(39,38,9,8,'#fff')+e(50,34,10,9,'#fff')+e(61,38,9,8,'#fff')+face(50,55,10)],
+/* おやつ */
+ichigo:['いちご',p('M50 95Q12 70 17 42q6-17 33-14 27-3 33 14 5 28-33 53z','#f0374a')+p('M50 36L31 40l6-11-17-5 19-5L50 5l11 14 19 5-17 5 6 11z','#43b05a')+[[28,50],[72,50],[36,72],[64,72],[50,82],[50,46]].map(c=>e(c[0],c[1],1.8,2.8,'#ffe08a')).join('')+face(50,58,11,'#ff9d9d')],
+cake:['ケーキ',p('M14 50h72v36q0 5-5 5H19q-5 0-5-5z','#ffdc94')+p('M14 63h72v6H14z','#ff8fa5')+p('M9 50q0-13 13-13h56q13 0 13 13 0 9-7 9t-8-6q-1 9-9 9t-9-9q-1 6-8 6t-8-6q-1 9-9 9t-9-9q-1 6-8 6t-7-9z','#fff9f2')+p('M50 42Q33 32 37 19q13-9 26 0 4 13-13 23z','#f0374a')+p('M50 20l-10-3 7-3 3-8 3 8 7 3z','#43b05a')+face(50,77,11)],
+donut:['ドーナツ',e(50,52,41,38,'#dc9c52')+p('M12 48q2-32 38-32t38 32q0 10-8 9-4 10-13 6-6 10-17 6-9 5-17-4-8 5-12-6-8 0-9-11z','#ff8fb5')+e(50,43,12,10,'#fff')+ln('M27 34l5-4M68 27l5 5M22 48l6 2M74 47l5-4M47 24l6 1','#fff3a0',3.5)+ln('M36 25l3 5M61 24l-2 5M80 38l-5 0','#7fd8f0',3.5)+face(50,62,12)],
+soft:['ソフト',p('M29 58h42L50 98z','#e0a04f')+ln('M36 60l20 26M46 60l15 18M64 60L44 86M54 60L39 78','#c07f31',2)+e(50,54,27,11,'#ffb7cf')+e(50,41,22,11,'#ffcadd')+e(50,29,16,9,'#ffb7cf')+p('M39 26q3-15 17-22-2 10 5 22-10 6-22 0z','#ffcadd')+face(50,44,10)],
+purin:['プリン',e(50,88,45,8,'#bfe3f0')+p('M25 38h50l12 42q0 9-37 9T13 80z','#ffd766')+p('M25 38q25-9 50 0l4 15q-6 9-11 0-5 11-11 0-4 8-9 0-5 10-11 0-5 9-11 0-4 6-5 0z','#9a4f1f')+e(50,34,15,7,'#fff')+e(50,24,8,8,'#e02a3c')+ln('M50 18q2-10 10-13','#5e9a3a',3)+face(50,69,12)],
+cookie:['クッキー',e(50,51,41,40,'#cf8f48')+e(50,48,38,36,'#e8b06a')+[[28,32],[55,22],[74,38],[24,58],[44,76],[70,68]].map(c=>e(c[0],c[1],5,4.4,'#6b3d1e')).join('')+face(50,50,12)],
+onigiri:['おにぎり',p('M50 9q10 0 16 12l24 44q9 23-15 25H25Q1 88 10 65l24-44Q40 9 50 9z','#f7f8fa')+p('M31 64h38v26H31z','#26413a')+face(50,46,11)],
+taiyaki:['たいやき',p('M74 50l23-20q-6 20 0 40z','#c97d35')+ln('M84 44l8-6M84 56l8 6','#a86224',2.5)+p('M36 28q14-16 30 0z','#c97d35')+e(46,50,39,27,'#e5a354')+ln('M46 34q8 6 0 12 8 6 0 12 8 4 0 10M60 34q8 6 0 12 8 6 0 12 6 4 0 8','#b9702d',2.6)+ln('M33 27q7 23 0 46','#b9702d',2.6)+`<circle cx="22" cy="45" r="4" fill="#1d2b33"/><circle cx="23.2" cy="43.6" r="1.3" fill="#fff"/>`+ln('M11 56q5 4 9 1','#1d2b33',2)+e(27,55,4,2.5,'#ff9d8f')],
+dango:['だんご',ln('M50 6V97','#c9955a',5)+e(50,24,20,17,'#ff9db8')+e(50,51,20,17,'#fff4dc')+e(50,78,20,17,'#97d16a')+face(50,22,7,'#ff6f95')+face(50,49,7)+face(50,76,7)],
+mikan:['みかん',e(50,57,40,35,'#ff9a1f')+e(31,43,9,5,'#ffc777',-35)+p('M52 26q4-20 28-18-2 20-28 18z','#3fa650')+e(50,26,6,3.5,'#2f7d3c')+face(50,58,13,'#ff6f3c')],
+cherry:['さくらんぼ',ln('M32 56Q40 24 62 10M70 60Q72 30 62 10','#5e9a3a',4)+p('M60 11q18-14 35 2-17 15-35-2z','#4fb35c')+e(31,70,23,22,'#e32a45')+e(71,74,22,21,'#f3566b')+face(31,69,7,'#ff8a9a')+face(71,73,7,'#ffb0ba')],
+ice:['アイス',p('M43 74h14v19q0 5-7 5t-7-5z','#e3b878')+p('M23 74V34Q23 5 50 5t27 29v40q0 5-5 5H28q-5 0-5-5z','#6fd0e8')+p('M23 40v-6Q23 5 50 5t27 29v6q-6 9-13 0-7 9-14 0-7 9-14 0-7 9-13 0z','#ff9dc4')+face(50,60,11)],
+/* のりもの・ゆめ */
+rocket:['ロケット',p('M38 78q-3 14 12 21 15-7 12-21z','#ffb52e')+p('M43 78q-1 8 7 13 8-5 7-13z','#fff0a0')+p('M29 56L10 84l23-5zM71 56l19 28-23-5z','#e2483d')+p('M50 3q26 22 23 56l-6 21H33l-6-21Q24 25 50 3z','#eef3fa')+p('M50 3q13 11 18 27H32Q37 14 50 3z','#e2483d')+e(50,52,18,18,'#3d86dd')+e(50,52,14.5,14.5,'#d9f1ff')+face(50,50,6)],
+ufo:['UFO',p('M34 66h32l12 30H22z','#fff3a8')+p('M26 50q0-34 24-34t24 34z','#bfeaff')+e(50,41,13,14,'#9be07a')+face(50,39,5)+e(50,57,45,15,'#8f79dd')+e(50,53,36,8,'#b9a8f2')+[[18,58],[34,65],[50,67],[66,65],[82,58]].map((c,i)=>e(c[0],c[1],3.6,3.6,i%2?'#ff9dc4':'#ffe27a')).join('')],
+chikyu:['地球',e(50,50,41,41,'#3d9be0')+p('M20 26Q34 10 52 10q4 10-7 14-1 12-14 12-4 11-18 9 0-10 7-19z','#5cc067')+p('M68 66q12-9 21-6-4 17-19 26-9-8-2-20zM64 18q14 4 21 18-10 6-16-3-8-5-5-15zM14 66q14-2 18 12l-2 9Q18 80 14 66z','#5cc067')+face(50,53,12)],
+dosei:['土星',ln('M7 64A46 14 -18 0 1 93 36','#c98ee0',8)+e(50,50,29,29,'#f7bd62')+p('M23 40q27-12 54-1l-3-6q-24-10-48 0z','#ffd893')+p('M24 63q26 9 53-3l-4 8q-22 9-45 2z','#e79f45')+ln('M93 36A46 14 -18 0 1 7 64','#dcaaf0',8)+face(50,46,10)],
+densha:['電車',ln('M30 84l-9 13M70 84l9 13M26 91h48','#6b6684',4)+p('M24 8h52q13 0 13 14v52q0 11-11 11H22q-11 0-11-11V22Q11 8 24 8z','#3fb36b')+p('M20 24h27v22H20zM53 24h27v22H53z','#d9f1ff')+p('M11 52h78v6H11z','#fff3c4')+e(22,69,5.5,5.5,'#ffe27a')+e(78,69,5.5,5.5,'#ffe27a')+p('M36 12h28v7H36z','#23474a')+face(50,69,10)],
+bus:['バス',p('M6 28q0-10 10-10h62q16 0 16 28v32H6z','#ffcf3f')+p('M14 27h18v17H14zM37 27h18v17H37zM60 27h17q9 2 9 17H60z','#d9f1ff')+p('M6 68h88v10H6z','#f08c2e')+e(26,79,11,11,'#2b2740')+e(74,79,11,11,'#2b2740')+e(26,79,4.5,4.5,'#d5d2e0')+e(74,79,4.5,4.5,'#d5d2e0')+face(50,54,11)],
+kikyu:['気球',ln('M36 66L43 84M64 66L57 84','#8a5a2b',3)+p('M39 82h22v12q0 4-4 4H43q-4 0-4-4z','#b5763c')+p('M50 3q34 0 34 34 0 22-22 35H38Q16 59 16 37 16 3 50 3z','#ff5a5f')+p('M50 3q17 10 17 34 0 24-9 35H42q-9-11-9-35Q33 13 50 3z','#ffd23f')+face(50,40,10)],
+yacht:['ヨット',ln('M51 6v68','#8a5a2b',4)+p('M47 9v57H13z','#d6ecfa')+p('M55 18v48h30z','#ff7a5c')+p('M6 72h88q-6 21-23 21H29Q12 93 6 72z','#2f6fc4')+face(50,79,10)],
+crown:['王かん',p('M13 80L6 29l24 19L50 14l20 34 24-19-7 51z','#ffc928')+p('M13 75h74v11q0 5-5 5H18q-5 0-5-5z','#f0a91c')+e(50,14,6.5,6.5,'#e2483d')+e(7,28,5.5,5.5,'#3d86dd')+e(93,28,5.5,5.5,'#3d86dd')+e(28,83,4,4,'#e2483d')+e(50,83,4,4,'#3fb36b')+e(72,83,4,4,'#e2483d')+face(50,59,11)],
+gem:['ほう石',p('M24 16h52l21 25-47 53L3 41z','#5cc9f0')+p('M24 16l10 25H3z','#9fe4fa')+p('M76 16L66 41h31z','#3fb0e0')+p('M24 16h52L66 41H34z','#c6f1fd')+p('M34 41h32L50 94z','#7fd8f5')+face(50,53,10)],
+nagare:['流れ星',ln('M42 40L6 60','#ffe48a',10)+ln('M48 54L10 82','#ff9dc4',10)+ln('M58 62L28 94','#7fd8f0',10)+p('M63 4l10 21 23 3-17 16 4 23-20-11-21 11 4-23-17-16 24-3z','#ffd23f')+face(63,37,8)],
+uni:['ユニコーン',p('M50 0l8 30H42z','#ffd23f')+ln('M45 20l10-4M44 27l12-5','#e59a14',2)+p('M27 38L22 14l18 12zM73 38l5-24-18 12z','#efe4fb')+e(21,42,10,15,'#ff9dc4',18)+e(18,62,9,14,'#b684ea',8)+e(79,42,10,15,'#7fd8f0',-18)+e(82,62,9,14,'#ffe48a',-8)+e(50,52,28,28,'#fbf6ff')+e(43,30,9,8,'#ff9dc4',-20)+e(57,30,9,8,'#7fd8f0',20)+e(50,69,19,13,'#ffd9e8')+eyes(50,50,14)+e(45,66,1.7,2.4,'#c77a98')+e(55,66,1.7,2.4,'#c77a98')+ln('M45 73q5 4 10 0','#1d2b33',2)]
+};
+// シール帳のページ： [見出し, まい数]（ST の順に ならぶ）
+const PAGES=[['海と島',24],['どうぶつ',12],['おやつ',12],['のりものと ゆめ',12]];
+const SK=Object.keys(ST),svg=id=>`<svg viewBox="-4 -4 108 108" aria-hidden="true"><g class="u">${ST[id][1]}</g>${ST[id][1]}</svg>`;
+document.head.insertAdjacentHTML('beforeend','<style>.u *{stroke:#fff;stroke-width:13;stroke-linejoin:round}.u [fill=none]{stroke-width:17}</style>');
+
+// ---- きろく：1回（10問）＝1件。スプレッドシートが正で、この端末には控えと、まだ送れていない分を持つ ----
+const R=new Map(),known=new Map(),PL=new Map(),pknown=new Set(); // known：スプレッドシートに入っているもの
+let mode='load',localOK=true,psync=false,busy=false,again=false,need=true,bootAt=0,retry=0,frameEl=null,mokoHtml='',newQ=null;
+const strs=a=>(Array.isArray(a)?a:[]).map(esc);
+const clean=r=>({id:String(r.id),at:+r.at||0,score:+r.score||0,ok:strs(r.ok),ng:strs(r.ng),st:r.st?esc(r.st):null});
+// ごほうびブロック：シール EVERY 枚で1回。遊んだ1回＝1件
+const cleanP=x=>({id:String(x.id),at:+x.at||0,n:x.n===2?2:1,score:x.score===null||x.score===undefined?null:+x.score||0,rec:x.rec&&typeof x.rec==='object'?x.rec:null});
+const used=l=>l.reduce((a,x)=>a+x.n,0); // ふつう=1回分、まとめて=2回分
+const plays=()=>[...PL.values()].sort((a,b)=>a.at-b.at),total=()=>[...R.values()].filter(r=>r.st).length;
+const tickets=()=>psync||mode==='retry'?Math.max(0,Math.floor(total()/EVERY)-used(plays())):0;
+const setSet=o=>{if(!o)return;PASS=o.pass;DAYMAX=o.day;EVERY=o.every;PLAYMAX=o.play;MIN1=o.min1;MIN2=o.min2;nowSet=o};let nowSet=null,rowsQ=null;
+const loadLocal=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const r of d.r||[])R.set(r.id,clean(r));for(const x of d.p||[])PL.set(x.id,cleanP(x));for(const [i,st] of d.kr||[])known.set(i,st);for(const i of d.kp||[])pknown.add(i);setSet(d.set);if(d.q){rowsQ=d.q;setQ(d.q)}}catch{localOK=false}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify({r:[...R.values()],p:[...PL.values()],kr:[...known],kp:[...pknown],set:nowSet,q:rowsQ}));localOK=true}catch{localOK=false}};
+// つなぐ先は、リンクの # から後ろ（この画面には書かない）
+const RUN=self.google?.script?.run,LOK=/^[\w-]{40,}$/;
+const LINK=RUN?'':(()=>{const h=location.hash.slice(1);try{if(LOK.test(h)){localStorage.setItem(KEY+'-link',h);return h}const m=localStorage.getItem(KEY+'-link')||'';return LOK.test(m)?m:''}catch{return LOK.test(h)?h:''}})();
+const post=async(fn,a)=>{if(!LINK)throw Error('家族用のリンクから開いてください');
+  for(let n=0;;n++){ // Google側がたまに返事をしそこなうので、2回まで送り直す（同じ記録が二重に入ることはない）
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),50000);let j;
+    try{const r=await fetch(`https://script.google.com/macros/s/${LINK}/exec`,{method:'POST',body:JSON.stringify({fn,a}),credentials:'omit',redirect:'follow',signal:c.signal});j=JSON.parse(await r.text())}
+    catch(e){if(n>1||e.name==='AbortError')throw e;await new Promise(k=>setTimeout(k,700*(n+1)));continue}finally{clearTimeout(t)}
+    if(j.e)throw Error(j.e);return j.v}};
+const call=(fn,...a)=>!RUN?post(fn,a):new Promise((ok,ng)=>{const run=RUN;const t=setTimeout(()=>ng(new Error('時間切れ')),45000);
+  run.withSuccessHandler(v=>{clearTimeout(t);ok(v)}).withFailureHandler(x=>{clearTimeout(t);ng(x)})[fn](...a)});
+const take=d=>{ // スプレッドシートの中身に合わせる。向こうで行を消したものは、こちらからも消える
+  const ids=new Set(d.rounds.map(r=>r.id)),pids=new Set(d.plays.map(x=>x.id));
+  for(const i of known.keys())if(!ids.has(i))R.delete(i);for(const i of pknown)if(!pids.has(i))PL.delete(i);
+  known.clear();pknown.clear();
+  for(const x of d.rounds){const r=clean(x),l=R.get(r.id);known.set(r.id,r.st);if(l&&!r.st)r.st=l.st;R.set(r.id,r)}
+  for(const x of d.plays){const y=cleanP(x);pknown.add(y.id);PL.set(y.id,y)}
+  setSet(d.set);if(JSON.stringify(d.q)!==JSON.stringify(rowsQ)){rowsQ=d.q;newQ=d.q}};
+const useQ=()=>{if(newQ&&!quiz){setQ(newQ);newQ=null}}; // 問題を解いている間は入れかえない
+const todo=()=>[...R.values()].find(r=>!known.has(r.id)||(r.st&&known.get(r.id)!==r.st));
+const sync=async()=>{ // 読みこみと、まだ送れていない分の送信。いつも1つずつ
+  if(busy){again=true;return}busy=true;clearTimeout(retry);
+  try{if(need){take(await call('boot'));need=false;psync=true;bootAt=Date.now()}
+    for(let r;r=todo();){const st=r.st;await call('saveRound',{...r,name:ST[st]?.[0]||''});known.set(r.id,st)}
+    for(let x;x=plays().find(x=>!pknown.has(x.id));){await call('savePlay',x);pknown.add(x.id)}
+    mode='saved'}
+  catch(x){mode='retry';retry=setTimeout(sync,20000)}
+  busy=false;saveLocal();refresh();
+  if(again){again=false;sync()}else if(psync&&!mokoHtml&&canPlay()>0)getMoko().catch(()=>{})};
+const put=r=>{R.set(r.id,r);saveLocal();sync()};
+const putPlay=x=>{PL.set(x.id,x);saveLocal();sync()};
+addEventListener('online',sync);
+const getMoko=async()=>mokoHtml||(mokoHtml=RUN?await call('getMoko'):await fetch('moko.html').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}));
+const rounds=()=>[...R.values()].sort((a,b)=>a.at-b.at);
+const stats=()=>{const last=new Map(),own={};for(const r of rounds()){r.ok.forEach(i=>last.set(i,{ok:true,at:r.at}));r.ng.forEach(i=>last.set(i,{ok:false,at:r.at}));if(r.st)own[r.st]=(own[r.st]||0)+1}
+  const kj={};for(const q of Q){const l=last.get(q.id);if(l)kj[q.k]=!l.ok?'x':kj[q.k]||'o'}
+  return{last,own,kj,weak:pool().filter(q=>last.get(q.id)?.ok===false),heard:pool().filter(q=>q.en&&last.get(q.id)?.ok).length,read:g=>kjs(g).filter(k=>kj[k]==='o').length}};
+// 1日にもらえるシールは 漢字と英語で それぞれ DAYMAX まい（合格した回で数える。日付が変わると0にもどる）
+const day=t=>new Date(t).toDateString(),today=(s=sj)=>[...R.values()].filter(r=>r.score>=PASS&&sjOf(r)===s&&day(r.at)===day(Date.now())).length,full=(s=sj)=>today(s)>=DAYMAX,other=()=>isE()?'k':'e',fullT=()=>`きょうは ${NM[sj]}のシールを ${DAYMAX}まい もらったよ。${full(other())?'つづきは また明日！':`つぎは ${NM[other()]}に ちょうせん！`}`,playsToday=()=>used(plays().filter(x=>day(x.at)===day(Date.now()))),played=()=>playsToday()>=PLAYMAX,canPlay=()=>Math.max(0,Math.min(tickets(),PLAYMAX-playsToday()));
+const waiting=()=>rounds().find(r=>r.score>=PASS&&!r.st);
+
+// ---- 画面 ----
+let view='home',quiz=null,cur=null,fresh=null,choice=null,selK=null,sound=true,timer=0,audio;
+try{sound=localStorage.getItem(KEY+'-snd')!=='0'}catch{}
+const show=v=>{view=v;if(v==='home'||v==='log')useQ();for(const i of['home','quiz','res','log'])$(i).hidden=i!==v;$('nav').hidden=v==='quiz';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({home:drawHome,quiz:drawQ,res:drawRes,log:drawLog})[v]()};
+const drawHome=()=>{const s=stats(),w=waiting(),n=Object.values(s.own).reduce((a,b)=>a+b,0);
+  const E=isE(),end=!w&&full(),wait=E?mode==='load'||!enReady():!Q.length;$('seg').hidden=E||GR.length<2;$('segE').hidden=!E;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sj));document.querySelectorAll('#segE button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===ec));$('rule').textContent=!RUN&&!LINK?'家族用のリンクから ひらいてください。':`10問のうち${PASS}問せいかいで、シールが1まい。`;$('start').textContent=wait?(mode==='retry'?'つうしんできません':'読みこみ中…'):w?'シールを えらぶ':end?NM[sj]+'は また明日！':'10問 ちょうせん';$('start').disabled=end||wait;
+  $('todayN').textContent=end?fullT():`きょうの${NM[sj]}シール ${today()}／${DAYMAX}まい`;
+  $('weak').hidden=!s.weak.length||full();$('weak').textContent=`${E?'まちがえた英語':'にがてな読み'}から 10問（${s.weak.length}こ）`;
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===gr));
+  if(E){const n=pool().length;$('readN').innerHTML=`聞けた英語（${CO[ec]}） <b>${s.heard}</b>／${n}問`;$('readBar').style.width=s.heard/n*100+'%'}else{$('readN').innerHTML=`読めた漢字${gr?`（${gr}年生）`:''} <b>${s.read(gr)}</b>／${kjs(gr).length}字`;$('readBar').style.width=s.read(gr)/(kjs(gr).length||1)*100+'%'}
+  $('stN').textContent=mode==='load'&&!R.size?'読みこみ中…':`${n}まい`;
+  let at=0;$('slots').innerHTML=PAGES.map(([t,len])=>{const ids=SK.slice(at,at+len),from=at;at+=len;return`<h3>${t} <small>${ids.filter(i=>s.own[i]).length}／${len}</small></h3>`+ids.map((id,i)=>{const c=s.own[id]||0;return`<div class="slot${c?' on':''}${c>1?' gold':''}${fresh===id?' new':''}"><div>${c?svg(id)+(c>1?`<b>×${c}</b>`:''):from+i+1}</div>${c?ST[id][0]:'&nbsp;'}</div>`}).join('')}).join('');fresh=null;
+  const k=tickets(),d=n%EVERY;const pd=played(),can=canPlay();$('mkT').textContent=k&&pd?`きょうは ${PLAYMAX}回分 あそんだよ。ブロックは また明日！`:can>1?`ブロックが ${can}回 できるよ！ 2回分まとめて ${MIN2}分も OK`:k?`${MIN1}分ブロックが できるよ！`:`シールあと${EVERY-d}まいで ${MIN1}分ブロック！`;$('mkGo').textContent=MIN1+'分 あそぶ';$('mkGo7').textContent=`まとめて ${MIN2}分`;
+  $('mkD').innerHTML=Array.from({length:EVERY},(_,i)=>`<i class="${i<(k&&!d?EVERY:d)?'on':''}"></i>`).join('');$('mkGo').hidden=can<1;$('mkGo7').hidden=can<2};
+// ゲームは別ページとして開き、点数だけ受け取る
+let opening=false;
+const openMoko=async n=>{if(frameEl||opening||canPlay()<n)return;opening=true;$('mkT').textContent='ブロックを ひらいています…';let html='';try{html=await getMoko()}catch{}opening=false;if(!html){$('mkT').textContent='ひらけませんでした。もう一度 おしてね。';return}if(view!=='home')return;const f=frameEl=document.createElement('iframe');let rec=null,done=false,ready=false;
+  const use=score=>{if(done)return;done=true;const at=Date.now();putPlay({id:at.toString(36)+Math.random().toString(36).slice(2,6),at,n,score,rec:rec||plays().filter(x=>x.rec).pop()?.rec||null})};
+  const close=()=>{clearTimeout(t);removeEventListener('message',hear);f.remove();frameEl=null;show('home')};
+  const hear=v=>{const m=v.data;if(v.source!==f.contentWindow||!m||typeof m!=='object')return;
+    if(m.moko==='ready'&&!ready){ready=true;clearTimeout(t);const old=plays().filter(x=>x.rec).pop()?.rec;f.contentWindow.postMessage({moko:'start',player:{id:'watashi',name:'わたし'},records:old?[old]:[],mode:n===2?'t7':'t3',once:true,sec:{t3:MIN1*60,t7:MIN2*60}},'*')}
+    else if(m.moko==='save')rec=m.player;else if(m.moko==='result')use(+m.score||0);else if(m.moko==='exit'&&ready){use(null);close()}};
+  const t=setTimeout(()=>{close();$('mkT').textContent='ひらけませんでした。もう一度 おしてね。'},20000);
+  addEventListener('message',hear);f.id='play';f.title='モコの ブロックタイム';f.allow='autoplay';f.srcdoc=html;document.body.append(f);f.focus()};
+
+const pickQ=weakFirst=>{const {last,weak}=stats(),out=[],used=new Set();
+  const add=(l,n)=>{for(const q of l){if(n<=0||out.length>=N)break;const a=q.en?q.id:q.k,b=q.en?q.id:q.w;if(used.has(a)||used.has(b))continue;used.add(a).add(b);out.push(q);n--}};
+  const P=pool(),yet=shuf(P.filter(q=>!last.has(q.id)));add(shuf(weak),weakFirst?N:3);
+  if(isE())add(yet.filter(q=>q.v===1),5); // 英語は ふくしゅう5問くらい＋次のレベル
+  if(isE())add(yet.filter(q=>q.v===2),N);
+  add(yet,N);add(P.filter(q=>last.has(q.id)).sort((a,b)=>last.get(a.id).at-last.get(b.id).at),N);
+  return isE()?shuf(out).sort((a,b)=>a.c-b.c):shuf(out)};
+const start=weakFirst=>{if(full())return show('home');quiz={i:0,done:false,res:[],q:pickQ(weakFirst).map(q=>({id:q.id,o:q.en?opts(q):shuf([q.a,...q.d])}))};show('quiz');if(isE())prime()};
+const beep=ok=>{if(!sound)return;try{audio??=new AudioContext();audio.resume();(ok?[[880,0],[1320,.1]]:[[300,0]]).forEach(([f,t])=>{const o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime+t;o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.16,n);g.gain.exponentialRampToValueAtTime(.001,n+.28);o.connect(g).connect(audio.destination);o.start(n);o.stop(n+.3)})}catch{}};
+const dots=()=>$('dots').innerHTML=quiz.q.map((_,i)=>{const r=quiz.res[i];return`<i class="${r?(r.ok?'o':'x'):''}${i===quiz.i?' now':''}"></i>`}).join('');
+const drawQ=()=>{const x=quiz.q[quiz.i],q=byId.get(x.id),r=quiz.res[quiz.i];$('snd').textContent=sound?'音あり':'音なし';$('snd').style.visibility=q.en?'hidden':'';dots();if(q.en){drawE(q,x);if(r)reveal(q,x,r);else{hush();const at=quiz.i;lead=setTimeout(()=>{if(quiz&&quiz.i===at&&view==='quiz'&&!quiz.res[at])say(q.t)},LEAD)}return}$('paper').className='paper';$('ans').className='ans';
+  $('paper').innerHTML=`<div class="cells" style="--n:${q.w.length}">${[...q.w].map(c=>`<span>${c}</span>`).join('')}</div><p class="sen">${sen(q)}</p>`;
+  $('ans').innerHTML=x.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');$('next').innerHTML=`<p>${quiz.i+1}問目　読みがなは どれ？</p>`;
+  if(r)reveal(q,x,r)};
+const reveal=(q,x,r)=>{document.querySelectorAll('#ans [data-i]').forEach((b,i)=>{b.disabled=true;b.className=x.o[i]===q.a?'ok':x.o[i]===r.a?'ng':'off'});
+  if(r.ok)$('paper').insertAdjacentHTML('beforeend','<svg class="maru" viewBox="0 0 110 110" aria-hidden="true"><path d="M58 8C25 6 8 30 9 56c1 28 22 46 48 45 28-1 46-22 45-48C101 27 82 9 54 9"/></svg>');
+  $('next').innerHTML=r.ok?'<p>せいかい！</p>':q.en?'<p>おしい！ もう一回 聞いてみよう。</p>':`<p>おしい！ 正しくは「${q.a}」</p>`;if(q.en)saidE(q);
+  $('next').insertAdjacentHTML('beforeend',`<button class="go" id="nx">${quiz.i+1<N?'つぎへ':'けっかへ'}</button>`)};
+const answer=i=>{if(!quiz||quiz.res[quiz.i])return;const x=quiz.q[quiz.i],q=byId.get(x.id),a=x.o[i],ok=a===q.a;quiz.res[quiz.i]={ok,a};beep(ok);dots();reveal(q,x,quiz.res[quiz.i]);if(q.en){hush();clearTimeout(timer);const at=quiz.i;setTimeout(()=>{if(quiz&&quiz.i===at&&view==='quiz')say(q.c===3?q.a:q.t)},ok?350:550)}if(ok)timer=setTimeout(next,q.en?[0,1900,3000,3200][q.c]:1300)};
+const next=()=>{clearTimeout(timer);if(!quiz||!quiz.res[quiz.i])return;if(++quiz.i<N)return drawQ();
+  const g=f=>quiz.q.filter((_,i)=>quiz.res[i].ok===f).map(x=>x.id),ok=g(true),at=Date.now();
+  cur={id:at.toString(36)+Math.random().toString(36).slice(2,6),at,score:ok.length,ok,ng:g(false),st:null};quiz=null;choice=null;put(cur);show('res');scrollTo(0,0)};
+
+const drawRes=()=>{const r=cur,pass=r.score>=PASS;
+  if(pass&&!r.st&&!choice){const {own}=stats(),m=Math.min(...SK.map(k=>own[k]||0)),lo=shuf(SK.filter(k=>(own[k]||0)===m)),hi=shuf(SK.filter(k=>(own[k]||0)>m));choice=[...lo,...hi].slice(0,3)}
+  $('res').innerHTML=`<div><p class="score">${r.score}<small>／${N}問</small></p><h2>${r.score===N?'ぜんもん せいかい！':pass?'ごうかく！':`あと${PASS-r.score}問で シール！`}</h2></div>`
+  +(pass&&!r.st?`<div class="pick"><h2>シールを 1まい えらぼう</h2>${choice.map(k=>`<button data-st="${k}">${svg(k)}${ST[k][0]}</button>`).join('')}</div>`:full()?`<h2>${fullT()}</h2><button class="go" id="toHome">シール帳を 見る</button>`:'<button class="go" id="again">もう10問 ちょうせん</button>')
+  +(r.ng.some(i=>byId.has(i))?`<div><h2>${byId.get(r.ng.find(i=>byId.has(i))).en?'もう一回 聞いてみよう':'まちがえた読み'}</h2><ul class="miss">${r.ng.filter(i=>byId.has(i)).map(i=>{const q=byId.get(i);return q.en?missE(q):`<li><b>${q.w}</b><em>${q.a}</em><p>${q.s.replace(/[〔〕]/g,'')}</p></li>`}).join('')}</ul></div>`:'')};
+
+const drawLog=()=>{const E=isE(),s=stats(),rs=rounds().reverse(),wd='日月火水木金土';
+  const msg={load:'きろくを 読みこみ中です。',saved:'きろくは ほぞんされています。',retry:'いまは 通信できません。この端末にほぞんし、次にもう一度送ります。'}[mode];
+  const qs=selK?Q.filter(q=>q.k===selK):[];
+  $('log').innerHTML=`<div class="nums"><p><b>${rs.length}</b>回 ちょうせん</p><p><b>${Object.values(s.own).reduce((a,b)=>a+b,0)}</b>まい シール</p><p><b>${E?EQ.filter(q=>s.last.get(q.id)?.ok).length:s.read(0)}</b>${E?'問 聞けた':'字 読めた'}</p></div>
+  <div class="seg" id="tabs2" role="group" aria-label="教科"><button data-s="k" aria-pressed="${!E}">漢字</button><button data-s="e" aria-pressed="${E}">英語</button></div>
+  <p>${!localOK&&mode==='retry'?'いまは 通信できません。この画面を とじずに まってください。':msg}</p>
+  ${E?logE(s):`<div><p class="key"><span><i style="background:var(--sun)"></i>読めた</span><span><i style="background:#ffb3a6"></i>まちがえた</span><span><i style="background:var(--deep)"></i>まだ</span><span>字をおすと 読みが見られます</span></p>
+  ${(gr?[gr,...GR.filter(g=>g!==gr)]:GR).map(g=>`<h2 class="gh">${g}年生 <small>${s.read(g)}／${KJ[g].length}字</small></h2><div class="grid">${KJ[g].map(k=>`<button data-k="${k}" class="${s.kj[k]||''}${k===selK?' sel':''}">${k}</button>`).join('')}</div>`).join('')}
+  ${qs.length?`<ul class="miss pin">${qs.map(q=>`<li><b>${q.w}</b><em>${q.a}</em><p>${q.s.replace(/[〔〕]/g,'')}</p></li>`).join('')}</ul>`:''}</div>`}
+  ${PL.size?`<div><h2>ごほうびブロック</h2>${[[1,'ふつう'],[2,'2回分まとめて']].map(([n,t])=>[t,plays().filter(x=>x.n===n)]).filter(x=>x[1].length).map(([t,l])=>`<p>${t}：${l.length}回 あそんだ　さいこう ${Math.max(0,...l.map(x=>x.score||0))}てん</p>`).join('')}</div>`:''}
+  <div><h2>これまでの点数</h2>${rs.length?`<table>${rs.slice(0,100).map(r=>{const d=new Date(r.at);return`<tr><td><span class="tg">${NM[sjOf(r)]}</span>${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</td><td>${r.score}／${N}</td><td>${r.st?ST[r.st]?.[0]||'シール':r.score>=PASS?'シールまち':'—'}</td></tr>`}).join('')}</table>`:'<p>まだありません。10問とくと、ここに点数がのこります。</p>'}</div>`};
+
+const pickS=v=>{const s=v.target.closest('button')?.dataset.s;if(!s||s===sj)return;sj=s;selK=null;hush();theme();refresh()};$('tabs').onclick=pickS;
+$('segE').onclick=v=>{const c=v.target.dataset.c;if(c===undefined)return;ec=+c;try{localStorage.setItem(KEY+'-ec',c)}catch{}drawHome()};
+$('paper').onclick=v=>{const b=v.target.closest('button');if(!b||!quiz)return;const q=byId.get(quiz.q[quiz.i].id);if(b.id==='spk')say(q.t);if(b.id==='slow')say(q.t,true)};
+addEventListener('DOMContentLoaded',()=>refresh());
+$('start').onclick=()=>{const w=waiting();if(w){cur=w;choice=null;show('res')}else start(false)};
+$('seg').onclick=v=>{const g=v.target.dataset.g;if(g===undefined)return;gr=+g;try{localStorage.setItem(KEY+'-grade',g)}catch{}drawHome()};
+$('mkGo').onclick=()=>openMoko(1);$('mkGo7').onclick=()=>openMoko(2);
+$('weak').onclick=()=>start(true);
+$('ans').onclick=v=>{const b=v.target.closest('button');if(!b)return;if(b.dataset.say)return say(b.dataset.say);if(b.dataset.i)answer(+b.dataset.i)};
+$('next').onclick=v=>{if(v.target.id==='nx')next()};
+$('quit').onclick=()=>{hush();clearTimeout(timer);$('ask').hidden=false;$('stay').focus()};
+$('stay').onclick=()=>{$('ask').hidden=true;if(quiz.res[quiz.i]?.ok)next()};
+$('leave').onclick=()=>{$('ask').hidden=true;quiz=null;show('home')};
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'音あり':'音なし';try{localStorage.setItem(KEY+'-snd',sound?'1':'0')}catch{}};
+$('nav').onclick=v=>{const t=v.target.dataset.v;if(t){show(t);scrollTo(0,0)}};
+$('res').onclick=v=>{const b=v.target.closest('button');if(!b)return;if(b.dataset.say)return say(b.dataset.say);if(b.id==='again')return start(false);if(b.id==='toHome')return show('home');const k=b.dataset.st;if(k&&!cur.st){cur={...cur,st:k};put(cur);beep(true);fresh=k;show('home');document.querySelector('.slot.new')?.scrollIntoView({block:'center'})}};
+$('log').onclick=v=>{const b=v.target.closest('button');if(b?.dataset.say)return say(b.dataset.say);if(b?.dataset.s)return pickS(v);const k=v.target.dataset.k;if(k){selK=k===selK?null:k;drawLog()}};
+
+const refresh=()=>{useQ();if(view==='home')drawHome();else if(view==='log')drawLog()};
+let shownDay=day(Date.now());const newDay=()=>{const d=day(Date.now());if(d!==shownDay){shownDay=d;refresh()}};setInterval(newDay,30000);document.addEventListener('visibilitychange',newDay);
+// 開いたままでも、もどってきた時に ほかの端末の記録と 設定の変更を読む
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!quiz&&!frameEl&&view!=='res'&&Date.now()-bootAt>60000){need=true;sync()}});
+loadLocal();theme();show('home');if(RUN||LINK)sync();if(!RUN)loadA();
+}
+</script>
+</body></html>
