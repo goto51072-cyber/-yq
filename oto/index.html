@@ -128,7 +128,7 @@ label{display:flex;align-items:center;gap:8px;min-height:44px}input{width:22px;h
 <button id="gr">おうちの人の声を録音する</button>
 <details class="panel" open><summary>練習の記録</summary><div id="log"></div></details>
 <details class="panel" open><summary>ブロックタイム</summary>
-<small>シール5枚で3分あそべます。遊べるのは1日2回まで。シールがもらえるのは1日10枚まで。「どこかな？」と「べろ たいそう」は、それぞれ1日2回まで（時計は「短い針」「長い針」が5回ずつ。シールの枚数は時計と合わせて数えます）。使ってもシール帳の絵は消えません。</small>
+<small>シール5枚で3分あそべます。遊べるのは1日2回まで。ゲームは「どこかな？」「べろ たいそう」、時計の「短い針」「長い針」が、それぞれ1日3回まで。合わせて12回で、シールは1日12枚までもらえます。使ってもシール帳の絵は消えません。</small>
 <p id="bz"></p><div id="bh"></div>
 <fieldset><legend>むずかしさ</legend><label><input type="radio" name="blv" id="be" value="e">やさしい（ヒントつき）</label><label><input type="radio" name="blv" id="bnn" value="n">ふつう</label></fieldset>
 <label>ゲームの名前<input id="bnm" maxlength="8" autocomplete="off"></label><small>本名ではなくニックネームで。8文字まで。</small></details>
@@ -487,13 +487,13 @@ const SET=['lv','hold','rep','moves','hard','acam','blv','bn'];
 const saveSet=()=>{save();if(db)wq=wq.catch(()=>{}).then(()=>merge('family/settings',Object.fromEntries(SET.map(k=>[k,S[k]])))).catch(()=>{})};
 // まだ共有に送れていないシール（S.st）を送る。送れたら手元の控えから外す
 let plays=[],psend=false,pready=false; // シールを使った記録：plays/<id> = {t:いつ, n:何枚}。まだ送れていない分は S.pl
-const PRICE=5,DAYMAX=10,EARN=10; // 1回に使う枚数／1日に使える枚数／1日にもらえる枚数
+const PRICE=5,DAYMAX=10,EARN=12; // 1回に使う枚数／1日に使える枚数／1日にもらえる枚数
 // i が 0 以上＝シールをもらった練習、-1＝もらい終わったあとの練習（記録だけ）
 const got=()=>{const h=new Set(shared.map(x=>x.id));return [...shared,...S.st.filter(x=>!h.has(x.id))].filter(x=>!(x.i<0)).sort((a,b)=>a.t-b.t)};
 const all2=()=>{const h=new Set(shared.map(x=>x.id));return [...shared,...S.st.filter(x=>!h.has(x.id))]};
 const gotToday=()=>got().filter(x=>isToday(x.t));
 // 「どこかな？」「べろ たいそう」は、それぞれ1日 PLAYMAX 回まで（最後までやった回数）。先生用は数えない
-const PLAYMAX=2,doneN=g=>{const h=new Set(shared.map(x=>x.id)),d=new Date().toDateString();
+const PLAYMAX=3,doneN=g=>{const h=new Set(shared.map(x=>x.id)),d=new Date().toDateString();
   if(store==='wait')return S.dn&&S.dn.d===d?S.dn[g]||0:0; // 読みこみ中は、この端末が覚えている回数で見る
   return [...shared,...S.st.filter(x=>!h.has(x.id))].filter(x=>x.g===g&&isToday(x.t)).length};
 const playOK=g=>!FAM||doneN(g)<PLAYMAX;
@@ -778,7 +778,7 @@ const list=()=>{
   const w=c=>W[c].filter(w=>S.hard||!hard(w[1])).map(w=>v(w[0],w[1],w[1],'「どこかな？」の問題',`「${c}」のことば`,w[2]));
   return [v('\u{1F44F}','ほめる','せいかい！','正解したとき。「すごいね！」などでもOK',A),v('\u{1F389}','できた','できた！','体操がひとつ終わったとき',A),
     v('\u{1F3C5}','がんばった','よく がんばったね！','最後にシールを選ぶとき',A),v('す','おとす','す','ホームで「す」を選んだとき',A),v('き','おとき','き','ホームで「き」を選んだとき',A),v('す','といす','「す」は なんばんめかな？','「す」の1問目の前',A),v('き','といき','「き」は なんばんめかな？','「き」の1問目の前',A),
-    v('\u{1F9E9}','ぶろできる','ブロックで あそべるよ！','シールが5まい たまったとき',A),v('\u{1F9E9}','ぶろつかう','シールを 5まい つかって あそぶ？','ブロックタイムを押したとき',A),v('\u{1F9E9}','ぶろまだ','シールを 5まい あつめてね','シールが足りないとき',A),v('\u{1F3C5}','しーるおわり','きょうの シールは ぜんぶ もらったよ','その日の10枚をもらい終わったあと',A),v('\u{1F9E9}','ぶろあした','また あした あそぼうね','1日の回数が終わったとき',A),
+    v('\u{1F9E9}','ぶろできる','ブロックで あそべるよ！','シールが5まい たまったとき',A),v('\u{1F9E9}','ぶろつかう','シールを 5まい つかって あそぶ？','ブロックタイムを押したとき',A),v('\u{1F9E9}','ぶろまだ','シールを 5まい あつめてね','シールが足りないとき',A),v('\u{1F3C5}','しーるおわり','きょうの シールは ぜんぶ もらったよ','その日の12枚をもらい終わったあと',A),v('\u{1F9E9}','ぶろあした','また あした あそぼうね','1日の回数が終わったとき',A),
     ...on,...w('す'),...w('き'),...off];
 };
 let RL=list();
