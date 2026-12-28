@@ -6,10 +6,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <!-- 恐竜アイコンのための入口だけのページ。かるたの中身は置かない。
-     1回目は置き方を見せ、アドレスに ?go を付ける。ホーム画面からは ?go で開くので、すぐアプリへ進む -->
-<script>const APP='https://claude.ai/artifact/QG6VUTAQRixg2LbuF6TTbF';if(location.search==='?go')location.replace(APP);</script>
-<style>body{margin:0;min-height:100vh;background:#7c1206;color:#fff;font:700 18px/1.7 "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;text-align:center}main{max-width:420px;margin:auto;padding:36px 20px}img{width:150px;border-radius:34px;box-shadow:0 8px 24px #0008}h1{font-size:26px;margin:18px 0}ol{text-align:left;padding-left:1.4em}li{margin-bottom:10px}a{display:block;margin-top:26px;padding:16px;border-radius:16px;background:#ffd23c;color:#21120e;text-decoration:none;font-size:20px}</style>
-</head><body><main><img src="icon.png" alt="ティラノサウルスのアイコン"><h1>ホーム画面に おく</h1>
-<ol><li>Safari の共有ボタンを押す</li><li>「ホーム画面に追加」を選ぶ</li><li>「Webアプリとして開く」が出たら、オフにする</li><li>「追加」を押す</li></ol>
-<a id="go">すぐに ひらく</a></main>
-<script>document.getElementById('go').href=APP;if(location.search!=='?go')history.replaceState(null,'','?go')</script></body></html>
+     1回目は置き方を見せ、アドレスに ?go を付ける。ホーム画面からは ?go で開くので、すぐアプリへ進む。
+     置き方を見ているタブでは（再読み込みしても）アプリへ飛ばないよう、タブに目印を残す -->
+<script>
+const APP='https://claude.ai/artifact/QG6VUTAQRixg2LbuF6TTbF',go=location.search==='?go';let setup=!go;
+try{if(go)setup=sessionStorage.getItem('oku')==='1';else sessionStorage.setItem('oku','1')}catch(e){}
+if(!setup)location.replace(APP);
+</script>
+<style>body{margin:0;min-height:100vh;background:#7c1206;color:#fff;font:700 18px/1.7 "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;text-align:center}main{max-width:420px;margin:auto;padding:32px 20px}img{width:150px;border-radius:34px;box-shadow:0 8px 24px #0008}h1{font-size:25px;line-height:1.4;margin:18px 0}ol{text-align:left;padding:16px 16px 6px 2.4em;margin:0;background:#4d0e06;border-radius:16px}li{margin-bottom:10px}b{color:#ffd23c}p{font-size:15px;margin-top:22px}a{color:#fff}</style>
+</head><body><main><img src="icon.png" alt="ティラノサウルスのアイコン"><h1>この画面のまま、<br>ホーム画面に追加</h1>
+<ol><li>Safari の共有ボタンを押す</li><li>「ホーム画面に追加」を選ぶ</li><li>左に<b>恐竜の絵</b>が出ているか見る</li><li>「ウェブアプリとして開く」を<b>オフ</b>にする</li><li>「追加」を押す</li></ol>
+<p><a id="go">追加がおわったら、アプリを開く</a></p></main>
+<script>document.getElementById('go').href=APP;if(!go)history.replaceState(null,'','?go')</script></body></html>
