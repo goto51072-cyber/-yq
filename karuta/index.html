@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>かるた</title>
+<title>バトルかるた</title>
 <meta name="robots" content="noindex">
-<meta name="apple-mobile-web-app-title" content="かるた">
+<meta name="apple-mobile-web-app-title" content="バトルかるた">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon2.png"><link rel="icon" href="icon2.png">
 <!-- 恐竜アイコンのための入口だけのページ。かるたの中身は置かない。
      1回目は置き方を見せ、アドレスに ?go を付ける。ホーム画面からは ?go で開くので、すぐアプリへ進む。
      置き方を見ているタブでは（再読み込みしても）アプリへ飛ばないよう、タブに目印を残す -->
@@ -14,7 +14,7 @@ try{if(go)setup=sessionStorage.getItem('oku')==='1';else sessionStorage.setItem(
 if(!setup)location.replace(APP);
 </script>
 <style>body{margin:0;min-height:100vh;background:#7c1206;color:#fff;font:700 18px/1.7 "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;text-align:center}main{max-width:420px;margin:auto;padding:32px 20px}img{width:150px;border-radius:34px;box-shadow:0 8px 24px #0008}h1{font-size:25px;line-height:1.4;margin:18px 0}ol{text-align:left;padding:16px 16px 6px 2.4em;margin:0;background:#4d0e06;border-radius:16px}li{margin-bottom:10px}b{color:#ffd23c}p{font-size:15px;margin-top:22px}a{color:#fff}</style>
-</head><body><main><img src="icon.png" alt="ティラノサウルスのアイコン"><h1>この画面のまま、<br>ホーム画面に追加</h1>
+</head><body><main><img src="icon2.png" alt="ティラノサウルスとバトルかるたの文字のアイコン"><h1>この画面のまま、<br>ホーム画面に追加</h1>
 <ol><li>Safari の共有ボタンを押す</li><li>「ホーム画面に追加」を選ぶ</li><li>左に<b>恐竜の絵</b>が出ているか見る</li><li>「ウェブアプリとして開く」を<b>オフ</b>にする</li><li>「追加」を押す</li></ol>
 <p><a id="go">追加がおわったら、アプリを開く</a></p></main>
 <script>document.getElementById('go').href=APP;if(!go)history.replaceState(null,'','?go')</script></body></html>
