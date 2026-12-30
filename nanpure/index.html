@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>大田家のナンプレ</title>
+<meta name="app-version" content="2026-12-30-1">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="ナンプレ">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -79,7 +80,7 @@ h2{font-size:21px;margin:0 0 10px}
 </style>
 <section class="rec"><h2>きろく</h2>
 <p class="tot">これまでに <b id="tot">0</b>問 クリア</p>
-<table><thead><tr><th>むずかしさ</th><th>クリア</th><th>いちばん速い</th></tr></thead><tbody id="recs"></tbody></table>
+<table><thead><tr><th>むずかしさ</th><th>クリア</th></tr></thead><tbody id="recs"></tbody></table>
 </section>
 <section class="how"><h2>つかいかた</h2>
 <ol><li>数字を入れたいマスを押します。</li><li>下の大きな数字を押すと入ります。</li><li>たて・横・ブロックの中で同じ数字が重なると、赤くなります。</li><li>まよったら「メモ」を押してから数字を押すと、小さく書いておけます。</li><li>とちゅうでやめても、次は「つづきから」遊べます。</li></ol></section>
@@ -91,7 +92,7 @@ h2{font-size:21px;margin:0 0 10px}
 #play{max-width:520px;margin:0 auto;padding:4px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .top{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:46px}
 .top button{min-height:46px;padding:0 14px;border-radius:12px;background:var(--panel);font-weight:700}
-.top span{font-size:18px}#clock{font-variant-numeric:tabular-nums;min-width:4em;text-align:right;padding-right:6px}
+.top span{font-size:18px}#lvName{padding-right:10px}
 #board{--s:min(100vw - 16px,100dvh - 256px,504px);width:max(var(--s),288px);aspect-ratio:1;display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);border:3px solid var(--ink);border-radius:4px;overflow:hidden;container-type:inline-size}
 #board button{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:7.6cqw;line-height:1;font-weight:700;display:grid;place-items:center;overflow:hidden}
 #board button.r{border-right:2.5px solid var(--ink)}#board button.b{border-bottom:2.5px solid var(--ink)}
@@ -112,7 +113,7 @@ h2{font-size:21px;margin:0 0 10px}
 .keys.m button:not(.done){background:#ffcf3f;color:#141c17}
 #toast{position:fixed;left:50%;top:60px;transform:translateX(-50%);width:max-content;max-width:92vw;background:#141c17;color:#fff;padding:12px 18px;border-radius:12px;font-size:18px;z-index:5}
 </style>
-<div class="top"><button id="back">もどる</button><span id="lvName"></span><span id="clock"></span></div>
+<div class="top"><button id="back">もどる</button><span id="lvName"></span></div>
 <div id="board" role="group" aria-label="ナンプレの盤"></div>
 <div class="tools"><button id="undo">1つ戻す</button><button id="memo" aria-pressed="false">メモ</button></div>
 <div class="keys" id="keys"></div>
@@ -164,7 +165,6 @@ function makePuzzle(lv){
 const $=id=>document.getElementById(id),KEY='ota-nanpure-v1';
 let S={game:null,rec:LV.map(()=>({n:0,best:0})),memo:false},sel=-1,view='home',toastT,bad=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const fmt=t=>t>=3600?`${t/3600|0}時間${(t%3600)/60|0}分`:t>=60?`${t/60|0}分${t%60}秒`:`${t}秒`;
 const total=()=>S.rec.reduce((a,r)=>a+r.n,0);
 const empties=()=>S.game.val.filter(x=>!x).length;
 
@@ -187,9 +187,9 @@ function drawPaddies(){
 function home(){
   view='home';$('play').hidden=true;$('home').hidden=false;$('toast').hidden=true;scrollTo(0,0);
   drawPaddies();$('tot').textContent=total();
-  $('recs').innerHTML=S.rec.map((r,i)=>`<tr><td>${LV[i].n}</td><td>${r.n}問</td><td>${r.n?fmt(r.best):'まだ'}</td></tr>`).join('');
+  $('recs').innerHTML=S.rec.map((r,i)=>`<tr><td>${LV[i].n}</td><td>${r.n}問</td></tr>`).join('');
   $('cont').hidden=!S.game;
-  if(S.game)$('contInfo').textContent=`${LV[S.game.lv].n}・あと${empties()}マス・${fmt(S.game.t)}`;
+  if(S.game)$('contInfo').textContent=`${LV[S.game.lv].n}・あと${empties()}マス`;
   save()}
 function play(){view='play';$('home').hidden=true;$('play').hidden=false;scrollTo(0,0);$('lvName').textContent=LV[S.game.lv].n;draw()}
 function start(lv){const p=makePuzzle(lv);S.game={lv,giv:p.giv,sol:p.sol,val:p.giv.slice(),memo:Array(81).fill(0),undo:[],t:0};S.memo=false;sel=-1;bad=[];save();play()}
@@ -214,9 +214,7 @@ function draw(){
     if(v)b.textContent=v;else if(g.memo[i])b.innerHTML='<i>'+[1,2,3,4,5,6,7,8,9].filter(d=>g.memo[i]>>d&1).map(d=>`<span>${d}</span>`).join('')+'</i>';else b.textContent='';
     b.setAttribute('aria-label',`${r+1}行${c+1}列 ${v||'あき'}`)});
   keys.forEach((b,k)=>{const n=9-g.val.filter(v=>v===k+1).length;b.classList.toggle('done',n<=0);b.lastChild.textContent=n>0?`あと${n}`:'完了'});
-  $('keys').classList.toggle('m',S.memo);$('memo').setAttribute('aria-pressed',S.memo);$('memo').textContent=S.memo?'メモ中':'メモ';
-  clock()}
-const clock=()=>{const t=S.game.t;$('clock').textContent=`${t/60|0}:${String(t%60).padStart(2,'0')}`};
+  $('keys').classList.toggle('m',S.memo);$('memo').setAttribute('aria-pressed',S.memo);$('memo').textContent=S.memo?'メモ中':'メモ';}
 
 function change(list){const g=S.game;g.undo.push(list.map(([i])=>[i,g.val[i],g.memo[i]]));if(g.undo.length>300)g.undo.shift();for(const[i,v,m]of list){g.val[i]=v;g.memo[i]=m}bad=[];save();draw()}
 function put(d){const g=S.game;
@@ -231,7 +229,7 @@ function undo(){const u=S.game.undo.pop();if(!u)return toast('戻せる手があ
 function finish(){const g=S.game,w=g.val.map((v,i)=>v!==g.sol[i]?i:-1).filter(i=>i>=0);
   if(w.length)return ask('おしい！','ぜんぶ入りましたが、\nどこかが ちがっています。','自分でさがす',null,'ちがうマスを見る',()=>{bad=w;sel=-1;draw()});
   const r=S.rec[g.lv],first=!r.n,fast=!first&&g.t<r.best;r.n++;if(first||fast)r.best=g.t;const lv=g.lv;S.game=null;save();
-  ask('できました！',`${LV[lv].n}　${fmt(g.t)}${fast?'\nいままでで いちばん速いです':''}\nこれで ${total()}問クリアです`,'もう1問 遊ぶ',()=>start(lv),'はじめの画面へ',home,true)}
+  ask('できました！',`${LV[lv].n}を クリアしました\nこれで ${total()}問クリアです`,'もう1問 遊ぶ',()=>start(lv),'はじめの画面へ',home,true)}
 
 $('board').onclick=e=>{const b=e.target.closest('button');if(b&&S.game){sel=+b.dataset.i;draw()}};
 $('keys').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.d&&S.game)put(+b.dataset.d)};
@@ -239,13 +237,24 @@ $('undo').onclick=()=>S.game&&undo();$('erase').onclick=()=>S.game&&erase();$('m
 addEventListener('keydown',e=>{if(view!=='play'||!S.game||!$('dlg').hidden||e.metaKey||e.ctrlKey)return;
   if(e.key>='1'&&e.key<='9')put(+e.key);else if(e.key==='Backspace'||e.key==='Delete')erase();
   else{const m={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];if(!m)return;e.preventDefault();sel=sel<0?40:(sel+m+81)%81;cells[sel].focus();draw()}});
-setInterval(()=>{if(view==='play'&&S.game&&!document.hidden&&$('dlg').hidden){S.game.t++;clock();if(S.game.t%5===0)save()}},1000);
+// 時間は裏で数えるだけで、画面には出さない（あわてないように）
+setInterval(()=>{if(view==='play'&&S.game&&!document.hidden&&$('dlg').hidden){S.game.t++;if(S.game.t%5===0)save()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
 
 const boot=d=>{let x=d&&d.S;if(!x)try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(x&&Array.isArray(x.rec))S=x;home();if(d&&d.view==='play'&&S.game)play()};
+  if(x&&Array.isArray(x.rec))S=x;home();let back=false;try{back=sessionStorage.getItem('nanpure-back')==='1';sessionStorage.removeItem('nanpure-back')}catch(e){}
+  if((back||d&&d.view==='play')&&S.game)play()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,view}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
+// 開いたとき・戻ってきたときに新しい版があれば、続きの場所のまま読み込み直す
+const mine=document.querySelector('meta[name=app-version]').content;let looked=0;
+async function update(){
+  if(document.hidden||Date.now()-looked<60000)return;looked=Date.now();
+  try{const q=await fetch(location.pathname,{cache:'reload'});if(!q.ok)return;
+    const m=(await q.text()).match(/name="app-version" content="([^"]+)"/);
+    if(!m||m[1]===mine||!$('dlg').hidden||sessionStorage.getItem('nanpure-got')===m[1])return;
+    save();sessionStorage.setItem('nanpure-got',m[1]);if(view==='play')sessionStorage.setItem('nanpure-back','1');location.reload()}catch(e){}}
+document.addEventListener('visibilitychange',update);addEventListener('pageshow',update);
 }
 </script>
 </body>
