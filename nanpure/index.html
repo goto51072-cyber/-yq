@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>大田家のナンプレ</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="ナンプレ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#a9dbea">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Yuji+Syuku&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101b15);--ink:light-dark(#141c17,#f1f5ec);--sub:light-dark(#4a564e,#b9c6bb);--line:light-dark(#9aa89d,#5b6c60);--panel:light-dark(#eaf3df,#1c2d23);--pine:light-dark(#1b573c,#2c7a55);--mine:light-dark(#1244b4,#9cc0ff);--sel:light-dark(#ffcf3f,#8a6500);--same:light-dark(#ffe9a3,#574511);--peer:light-dark(#eef5e6,#1a2a20);--dup:light-dark(#c00d12,#ffaba3);--dupbg:light-dark(#ffd3cf,#6b1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "BIZ UDPGothic","Hiragino Kaku Gothic ProN",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid #d9480f;outline-offset:2px}
+h1,h2,p{margin:0}
+.big{display:block;width:100%;min-height:64px;border-radius:14px;background:var(--pine);color:#fff;font-size:22px;font-weight:700;padding:10px 18px}
+.big.alt{background:var(--panel);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="home">
+<style>
+.hero{position:relative;height:clamp(250px,42vh,380px);overflow:hidden;background:#a9dbea}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero h1{position:absolute;left:0;right:0;top:clamp(14px,3.4vh,34px);text-align:center;font:400 clamp(38px,11vw,54px)/1.1 "Yuji Syuku","Hiragino Mincho ProN",serif;color:#12301f}
+.col{max-width:560px;margin:0 auto;padding:16px 18px 40px}
+.note{font-size:16px;color:var(--sub);text-align:center;margin-bottom:16px}
+#cont{margin-bottom:22px;background:#ffcf3f;color:#141c17}
+#cont small{display:block;font-size:16px;font-weight:400}
+h2{font-size:21px;margin:0 0 10px}
+.lv{display:grid;gap:10px;margin-bottom:30px}
+.lv button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.lv small{font-size:16px;font-weight:400}
+</style>
+<div class="hero">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dbea"/><stop offset="1" stop-color="#f6f3d3"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc653"/><stop offset="1" stop-color="#5da23c"/></linearGradient>
+<linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd95a"/><stop offset="1" stop-color="#eda71d"/></linearGradient>
+</defs>
+<rect x="-1200" y="0" width="2800" height="300" fill="url(#sky)"/>
+<circle cx="326" cy="106" r="18" fill="#f4623a"/>
+<path d="M-1200 170Q-800 96-400 160Q-200 84-60 136T110 118Q170 84 240 128T400 116Q560 80 800 150Q1200 90 1600 165V200H-1200z" fill="#8fc2b4"/>
+<path d="M-1200 150Q-800 178-400 166Q-160 128 30 154T250 150Q340 128 450 150T800 150T1600 152V210H-1200z" fill="#4f9277"/>
+<rect x="-1200" y="168" width="2800" height="140" fill="#7fae4e"/><path d="M84 178H316L450 304H-50z" fill="#7a5a37"/>
+<g><path d="M54 152h52v24H54z" fill="#fff6e0"/><path d="M84 152h22v24H84z" fill="#e4d3ae"/><path d="M44 154 60 130h40l16 24z" fill="#3b4a52"/><path d="M86 130h14l16 24H92z" fill="#2a363d"/><path d="M64 160h12v16H64z" fill="#7a4a26"/><path d="M89 159h11v8H89z" fill="#39545f"/></g>
+<g><path d="M127 176v-14h4v14z" fill="#5a3c22"/><circle cx="129" cy="153" r="13" fill="#2f7350"/><circle cx="125" cy="149" r="7" fill="#4c9a68"/></g>
+<g id="paddies"></g>
+</svg>
+<h1>大田家のナンプレ</h1>
+</div>
+<div class="col">
+<p class="note" id="grow"></p>
+<button class="big" id="cont" hidden>つづきから<small id="contInfo"></small></button>
+<h2>新しい問題</h2>
+<div class="lv" id="levels"></div>
+
+<style>
+.rec{background:var(--panel);margin:0 -18px 30px;padding:20px 18px}
+.rec .tot{font-size:18px;margin-bottom:8px}.rec .tot b{font-size:44px;line-height:1.1;margin-right:4px}
+.rec table{width:100%;border-collapse:collapse;font-size:18px}
+.rec th{font-weight:400;font-size:16px;color:var(--sub);text-align:right}.rec th:first-child,.rec td:first-child{text-align:left}
+.rec td{text-align:right;font-weight:700;padding:9px 0;border-top:1px solid var(--line)}
+@media(min-width:597px){.rec{border-radius:16px}}
+.how li{margin-bottom:8px}.how ol{margin:0;padding-left:1.5em}
+</style>
+<section class="rec"><h2>きろく</h2>
+<p class="tot">これまでに <b id="tot">0</b>問 クリア</p>
+<table><thead><tr><th>むずかしさ</th><th>クリア</th><th>いちばん速い</th></tr></thead><tbody id="recs"></tbody></table>
+</section>
+<section class="how"><h2>つかいかた</h2>
+<ol><li>数字を入れたいマスを押します。</li><li>下の大きな数字を押すと入ります。</li><li>たて・横・ブロックの中で同じ数字が重なると、赤くなります。</li><li>まよったら「メモ」を押してから数字を押すと、小さく書いておけます。</li><li>とちゅうでやめても、次は「つづきから」遊べます。</li></ol></section>
+</div>
+</main>
+
+<main id="play" hidden>
+<style>
+#play{max-width:520px;margin:0 auto;padding:4px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:46px}
+.top button{min-height:46px;padding:0 14px;border-radius:12px;background:var(--panel);font-weight:700}
+.top span{font-size:18px}#clock{font-variant-numeric:tabular-nums;min-width:4em;text-align:right;padding-right:6px}
+#board{--s:min(100vw - 16px,100dvh - 256px,504px);width:max(var(--s),288px);aspect-ratio:1;display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);border:3px solid var(--ink);border-radius:4px;overflow:hidden;container-type:inline-size}
+#board button{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:7.6cqw;line-height:1;font-weight:700;display:grid;place-items:center;overflow:hidden}
+#board button.r{border-right:2.5px solid var(--ink)}#board button.b{border-bottom:2.5px solid var(--ink)}
+#board button.e{border-right:0}#board button.z{border-bottom:0}
+#board .my{color:var(--mine)}#board .peer{background:var(--peer)}#board .same{background:var(--same)}#board .sel{background:var(--sel)}
+#board .dup{color:var(--dup);background:var(--dupbg)}#board .sel.dup{background:var(--sel);box-shadow:inset 0 0 0 3px var(--dup)}
+#board .bad{background:#d42a1e;color:#fff}
+#board button:focus-visible{outline-offset:-3px}
+#board i{position:absolute;inset:1px;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));place-items:center;font:700 3.5cqw/1 "BIZ UDPGothic",sans-serif;color:var(--ink)}
+.tools,.keys{width:100%;display:grid;gap:6px}
+.tools{grid-template-columns:repeat(2,1fr)}.keys{grid-template-columns:repeat(5,1fr)}
+.tools button{min-height:48px;border-radius:12px;background:var(--panel);font-weight:700;font-size:18px}
+#memo[aria-pressed=true]{background:#ffcf3f;color:#141c17}
+.keys button{min-height:58px;border-radius:12px;background:var(--pine);color:#fff;font-size:31px;font-weight:700;line-height:1}
+.keys button small{display:block;font-size:13px;font-weight:400;margin-top:3px}
+.keys #erase,.keys.m #erase{background:var(--panel);color:var(--ink);font-size:20px}
+.keys button.done{background:var(--panel);color:var(--sub)}
+.keys.m button:not(.done){background:#ffcf3f;color:#141c17}
+#toast{position:fixed;left:50%;top:60px;transform:translateX(-50%);width:max-content;max-width:92vw;background:#141c17;color:#fff;padding:12px 18px;border-radius:12px;font-size:18px;z-index:5}
+</style>
+<div class="top"><button id="back">もどる</button><span id="lvName"></span><span id="clock"></span></div>
+<div id="board" role="group" aria-label="ナンプレの盤"></div>
+<div class="tools"><button id="undo">1つ戻す</button><button id="memo" aria-pressed="false">メモ</button></div>
+<div class="keys" id="keys"></div>
+<div id="toast" role="status" hidden></div>
+</main>
+
+<style>
+#dlg{position:fixed;inset:0;background:#0b140fb8;display:grid;place-items:center;padding:18px;z-index:9}
+#dlg>div{width:100%;max-width:420px;background:var(--bg);border-radius:20px;padding:26px 20px 20px;text-align:center;display:grid;gap:12px;max-height:100%;overflow:auto}
+#dlg h2{font-size:28px;margin:0;line-height:1.35}#dlg p{font-size:19px;white-space:pre-line}
+#dlg.win>div{background:#ffcf3f;color:#141c17}#dlg.win h2{font:400 46px/1.2 "Yuji Syuku","Hiragino Mincho ProN",serif}
+#dlg.win .big{background:#1b573c;color:#fff}#dlg.win .alt{background:#fff;color:#141c17}
+</style>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT" hidden><div><h2 id="dT"></h2><p id="dP"></p><button class="big" id="dA"></button><button class="big alt" id="dB"></button></div></div>
+
+<script id="engine">
+// 問題づくり：どの問題も、あてずっぽうなしで順に解ける（答えは1つ）
+const LV=[{n:'かんたん',left:36},{n:'やさしい',left:43},{n:'ふつう',left:49}];
+const UNITS=[],PEERS=[];
+for(let k=0;k<9;k++){const r=[],c=[],b=[];for(let j=0;j<9;j++){r.push(k*9+j);c.push(j*9+k);b.push((k/3|0)*27+(k%3)*3+(j/3|0)*9+j%3)}UNITS[k]=b;UNITS[9+k]=r;UNITS[18+k]=c}
+for(let i=0;i<81;i++){const s=new Set();for(const u of UNITS)if(u.includes(i))u.forEach(x=>s.add(x));s.delete(i);PEERS.push([...s])}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cand=(g,i)=>{let m=0;for(const p of PEERS[i])m|=1<<g[p];return 1022&~m};
+const bits=m=>{let n=0;while(m){m&=m-1;n++}return n};
+function fullGrid(){
+  const g=Array(81).fill(0);
+  const go=()=>{let best=-1,bm=0,bn=10;for(let i=0;i<81;i++)if(!g[i]){const m=cand(g,i),n=bits(m);if(n<bn){best=i;bm=m;bn=n}}
+    if(best<0)return true;
+    for(const d of shuffle([1,2,3,4,5,6,7,8,9]))if(bm>>d&1){g[best]=d;if(go())return true}
+    g[best]=0;return false};
+  go();return g}
+// lv0: ブロックだけ見れば解ける / lv1: たて・横も見る / lv2: 残り1候補も使う
+function solvable(src,lv){
+  const g=src.slice(),nu=lv?27:9;let left=g.filter(x=>!x).length,moved=true;
+  while(left&&moved){moved=false;
+    for(let k=0;k<nu;k++)for(let d=1;d<=9;d++){let at=-1,n=0;for(const i of UNITS[k]){if(g[i]===d){n=9;break}if(!g[i]&&cand(g,i)>>d&1){at=i;n++}}if(n===1){g[at]=d;left--;moved=true}}
+    if(lv>1)for(let i=0;i<81;i++)if(!g[i]){const m=cand(g,i);if(bits(m)===1){g[i]=Math.log2(m);left--;moved=true}}}
+  return !left}
+function makePuzzle(lv){
+  let best=null,bl=-1;
+  for(let t=0;t<12;t++){const sol=fullGrid(),g=sol.slice();let holes=0;
+    for(const i of shuffle([...Array(41).keys()])){const j=80-i,n=i===j?1:2;if(holes+n>LV[lv].left)continue;g[i]=g[j]=0;if(solvable(g,lv))holes+=n;else{g[i]=sol[i];g[j]=sol[j]}}
+    if(holes>bl){best={giv:g,sol};bl=holes}
+    if(holes>=LV[lv].left-1)break}
+  return best}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='ota-nanpure-v1';
+let S={game:null,rec:LV.map(()=>({n:0,best:0})),memo:false},sel=-1,view='home',toastT,bad=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmt=t=>t>=3600?`${t/3600|0}時間${(t%3600)/60|0}分`:t>=60?`${t/60|0}分${t%60}秒`:`${t}秒`;
+const total=()=>S.rec.reduce((a,r)=>a+r.n,0);
+const empties=()=>S.game.val.filter(x=>!x).length;
+
+function ask(title,text,a,fa,b,fb,win){
+  $('dT').textContent=title;$('dP').textContent=text;$('dA').textContent=a;$('dB').textContent=b;
+  $('dlg').className=win?'win':'';$('dlg').hidden=false;
+  $('dA').onclick=()=>{$('dlg').hidden=true;fa&&fa()};$('dB').onclick=()=>{$('dlg').hidden=true;fb&&fb()};$('dA').focus({preventScroll:true})}
+function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,2200)}
+
+function drawPaddies(){
+  const n=total(),ripe=n?((n-1)%9)+1:0,Y=[182,204,238,300],X=(k,y)=>200+(k-1.5)*(70+(y-182)*.75);let h='';
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){const g=3+r*1.6,y0=Y[r]+g/2,y1=Y[r+1]-g/2,gold=r*3+c<ripe;
+    const P=(u,v)=>{const y=y0+(y1-y0)*v,l=X(c,y)+g,w=X(c+1,y)-g-l;return[l+w*u,y]},s=p=>p.map(x=>x.toFixed(1)).join(' ');
+    h+=`<path d="M${s(P(0,0))}L${s(P(1,0))}L${s(P(1,1))}L${s(P(0,1))}z" fill="url(#${gold?'go':'gr'})"/>`;
+    let d='';for(let a=0;a<3;a++)for(let b=0;b<7;b++){const[x,y]=P((b+.5)/7,(a+.75)/3.2),k=3+r*2.4;d+=`M${x.toFixed(1)} ${y.toFixed(1)}q${-k*.1} ${-k*.7} ${-k*.5} ${-k}m${k*.5} ${k}q${k*.1} ${-k*.8} ${k*.6} ${-k*.9}`}
+    h+=`<path d="${d}" fill="none" stroke="${gold?'#a86a08':'#2f7030'}" stroke-width="${1+r*.5}" stroke-linecap="round"/>`}
+  $('paddies').innerHTML=h;
+  $('grow').textContent=!n?'1問クリアするごとに、田んぼが1枚みのります':ripe===9?'田んぼが ぜんぶみのりました！':`田んぼが ${ripe}枚みのりました。あと${9-ripe}枚`}
+
+function home(){
+  view='home';$('play').hidden=true;$('home').hidden=false;$('toast').hidden=true;scrollTo(0,0);
+  drawPaddies();$('tot').textContent=total();
+  $('recs').innerHTML=S.rec.map((r,i)=>`<tr><td>${LV[i].n}</td><td>${r.n}問</td><td>${r.n?fmt(r.best):'まだ'}</td></tr>`).join('');
+  $('cont').hidden=!S.game;
+  if(S.game)$('contInfo').textContent=`${LV[S.game.lv].n}・あと${empties()}マス・${fmt(S.game.t)}`;
+  save()}
+function play(){view='play';$('home').hidden=true;$('play').hidden=false;scrollTo(0,0);$('lvName').textContent=LV[S.game.lv].n;draw()}
+function start(lv){const p=makePuzzle(lv);S.game={lv,giv:p.giv,sol:p.sol,val:p.giv.slice(),memo:Array(81).fill(0),undo:[],t:0};S.memo=false;sel=-1;bad=[];save();play()}
+
+$('levels').innerHTML=LV.map((l,i)=>`<button class="big" data-l="${i}">${l.n}<small>空き 約${l.left}マス</small></button>`).join('');
+$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const lv=+b.dataset.l;
+  if(S.game&&S.game.undo.length)ask('新しい問題にしますか？','いまの とちゅうの問題は\n消えてしまいます。','つづきを遊ぶ',play,'新しい問題にする',()=>start(lv));else start(lv)};
+$('cont').onclick=()=>{sel=-1;bad=[];play()};$('back').onclick=home;
+
+$('board').innerHTML=Array.from({length:81},(_,i)=>{return`<button data-i="${i}"></button>`}).join('');
+const cells=[...$('board').children];
+$('keys').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}<small></small></button>`).join('')+'<button id="erase">消す</button>';
+const keys=[...$('keys').children].slice(0,9);
+
+function draw(){
+  const g=S.game;if(!g)return;const sv=sel>=0?g.val[sel]:0;
+  cells.forEach((b,i)=>{const r=i/9|0,c=i%9,v=g.val[i];let k=c===8?'e':c%3===2?'r':'';k+=r===8?' z':r%3===2?' b':'';
+    if(!g.giv[i])k+=' my';
+    if(bad.includes(i))k+=' bad';else if(i===sel)k+=' sel';else if(sv&&v===sv)k+=' same';else if(sel>=0&&PEERS[sel].includes(i))k+=' peer';
+    if(v&&PEERS[i].some(p=>g.val[p]===v))k+=' dup';
+    b.className=k;
+    if(v)b.textContent=v;else if(g.memo[i])b.innerHTML='<i>'+[1,2,3,4,5,6,7,8,9].filter(d=>g.memo[i]>>d&1).map(d=>`<span>${d}</span>`).join('')+'</i>';else b.textContent='';
+    b.setAttribute('aria-label',`${r+1}行${c+1}列 ${v||'あき'}`)});
+  keys.forEach((b,k)=>{const n=9-g.val.filter(v=>v===k+1).length;b.classList.toggle('done',n<=0);b.lastChild.textContent=n>0?`あと${n}`:'完了'});
+  $('keys').classList.toggle('m',S.memo);$('memo').setAttribute('aria-pressed',S.memo);$('memo').textContent=S.memo?'メモ中':'メモ';
+  clock()}
+const clock=()=>{const t=S.game.t;$('clock').textContent=`${t/60|0}:${String(t%60).padStart(2,'0')}`};
+
+function change(list){const g=S.game;g.undo.push(list.map(([i])=>[i,g.val[i],g.memo[i]]));if(g.undo.length>300)g.undo.shift();for(const[i,v,m]of list){g.val[i]=v;g.memo[i]=m}bad=[];save();draw()}
+function put(d){const g=S.game;
+  if(sel<0)return toast('先に マスを押してください');
+  if(g.giv[sel])return toast('はじめから入っている数字です');
+  if(S.memo){if(g.val[sel])return toast('先に「消す」を押してください');return change([[sel,0,g.memo[sel]^(1<<d)]])}
+  if(g.val[sel]===d)return;
+  const l=[[sel,d,0]];for(const p of PEERS[sel])if(g.memo[p]>>d&1)l.push([p,g.val[p],g.memo[p]&~(1<<d)]);
+  change(l);if(!empties())finish()}
+function erase(){const g=S.game;if(sel<0)return toast('先に マスを押してください');if(g.giv[sel])return toast('はじめから入っている数字です');if(g.val[sel]||g.memo[sel])change([[sel,0,0]])}
+function undo(){const u=S.game.undo.pop();if(!u)return toast('戻せる手がありません');for(const[i,v,m]of u){S.game.val[i]=v;S.game.memo[i]=m}sel=u[0][0];bad=[];save();draw()}
+function finish(){const g=S.game,w=g.val.map((v,i)=>v!==g.sol[i]?i:-1).filter(i=>i>=0);
+  if(w.length)return ask('おしい！','ぜんぶ入りましたが、\nどこかが ちがっています。','自分でさがす',null,'ちがうマスを見る',()=>{bad=w;sel=-1;draw()});
+  const r=S.rec[g.lv],first=!r.n,fast=!first&&g.t<r.best;r.n++;if(first||fast)r.best=g.t;const lv=g.lv;S.game=null;save();
+  ask('できました！',`${LV[lv].n}　${fmt(g.t)}${fast?'\nいままでで いちばん速いです':''}\nこれで ${total()}問クリアです`,'もう1問 遊ぶ',()=>start(lv),'はじめの画面へ',home,true)}
+
+$('board').onclick=e=>{const b=e.target.closest('button');if(b&&S.game){sel=+b.dataset.i;draw()}};
+$('keys').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.d&&S.game)put(+b.dataset.d)};
+$('undo').onclick=()=>S.game&&undo();$('erase').onclick=()=>S.game&&erase();$('memo').onclick=()=>{if(!S.game)return;S.memo=!S.memo;save();draw()};
+addEventListener('keydown',e=>{if(view!=='play'||!S.game||!$('dlg').hidden||e.metaKey||e.ctrlKey)return;
+  if(e.key>='1'&&e.key<='9')put(+e.key);else if(e.key==='Backspace'||e.key==='Delete')erase();
+  else{const m={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];if(!m)return;e.preventDefault();sel=sel<0?40:(sel+m+81)%81;cells[sel].focus();draw()}});
+setInterval(()=>{if(view==='play'&&S.game&&!document.hidden&&$('dlg').hidden){S.game.t++;clock();if(S.game.t%5===0)save()}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);
+
+const boot=d=>{let x=d&&d.S;if(!x)try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(x&&Array.isArray(x.rec))S=x;home();if(d&&d.view==='play'&&S.game)play()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,view}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
